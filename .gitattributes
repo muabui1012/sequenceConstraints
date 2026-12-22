@@ -1,0 +1,6 @@
+# Keep source code and scripts usable on Linux, including after Windows checkout.
+* text=auto eol=lf
+
+# Preserve the archived bytes used for SHA-256, including the original CSV endings.
+/datasets/** -text !eol
+/results/** -text !eol

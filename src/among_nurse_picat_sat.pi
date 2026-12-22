@@ -1,0 +1,64 @@
+import sat.
+
+include "among_nurse_picat_constraints.pi".
+include "picat_sat_runtime.pi".
+
+main =>
+    report_picat_sat_error($invalid_arguments([])).
+
+main(Args) =>
+    catch(run_picat_sat_cli(Args), Error, report_picat_sat_error(Error)).
+
+run_picat_sat_cli([HorizonString, ClassString, Mode]) =>
+    run_picat_sat_checked(HorizonString, ClassString, Mode, none).
+run_picat_sat_cli([HorizonString, ClassString, Mode, SchedulePath]) =>
+    run_picat_sat_checked(HorizonString, ClassString, Mode, SchedulePath).
+run_picat_sat_cli(Args) =>
+    throw($invalid_arguments(Args)).
+
+run_picat_sat_checked(HorizonString, ClassString, Mode, SchedulePath) =>
+    Horizon = to_integer(HorizonString),
+    Class = to_integer(ClassString),
+    if Horizon =< 0 then throw($invalid_horizon(Horizon)) end,
+    if Class < 1; Class > 3 then throw($invalid_class(Class)) end,
+    if Mode != "one", Mode != "all" then throw($invalid_mode(Mode)) end,
+    if Mode == "one", SchedulePath !== none then
+        throw($schedule_path_requires_all_mode(SchedulePath))
+    end,
+    statistics(runtime, [StartTime,_]),
+    among_nurse_bounds(Class, _, UW, _, LW),
+    ExpectedConstraints = 2*(Horizon//7) + max(0,Horizon-UW+1) + max(0,Horizon-LW+1),
+    emit_picat_sat_model_size(Horizon, ExpectedConstraints),
+    if build_among_nurse(Horizon, Class, Vars, NumConstraints) then
+        if NumConstraints != ExpectedConstraints then throw($invalid_model_size) end,
+        if Mode == "one" then
+            if picat_sat_solve(Vars) then
+                NumSolutions = 1, Schedule = Vars
+            else
+                NumSolutions = 0, Schedule = null
+            end,
+            EnumerationComplete = null
+        else
+            count_picat_sat_schedules(Vars, SchedulePath, NumSolutions),
+            Schedule = null,
+            EnumerationComplete = true
+        end
+    else
+        NumSolutions = 0, Schedule = null,
+        EnumerationComplete = (cond(Mode == "all", true, null))
+    end,
+    statistics(runtime, [EndTime,_]),
+    printf("\"time_ms\" : %d%n", EndTime-StartTime),
+    println("\"time_kind\" : cpu"),
+    printf("\"solns\" : %d%n", NumSolutions),
+    printf("\"schedule\" : %w%n", Schedule),
+    printf("\"enumeration_complete\" : %w%n", EnumerationComplete),
+    emit_picat_sat_statistics.
+
+count_picat_sat_schedules(Vars, none, NumSolutions) =>
+    NumSolutions = count_all(picat_sat_solve(Vars)).
+count_picat_sat_schedules(Vars, SchedulePath, NumSolutions) =>
+    Writer = open(SchedulePath, write),
+    % Pass every original daily variable to solve/2, not auxiliary CNF variables.
+    NumSolutions = count_all((picat_sat_solve(Vars), println(Writer, Vars))),
+    close(Writer).

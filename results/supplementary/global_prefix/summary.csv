@@ -1,0 +1,118 @@
+task,method,class_id,nurses,horizon,mode,all_backend,status,solutions,real_time_s,runlim_space_mib,n_vars,n_clauses,result_path
+sequenceNurse-1,global_prefix,,1,40,one,,complete,1,0.067496718,41.8,3317,15519,results/supplementary/global_prefix/logs/sequenceNurse-1/H40/result.json
+sequenceNurse-1,global_prefix,,1,60,one,,complete,1,0.086519326,41.7,7205,35792,results/supplementary/global_prefix/logs/sequenceNurse-1/H60/result.json
+sequenceNurse-1,global_prefix,,1,80,one,,complete,1,0.113325809,41.8,12314,62937,results/supplementary/global_prefix/logs/sequenceNurse-1/H80/result.json
+sequenceNurse-1,global_prefix,,1,84,one,,complete,1,0.115607208,42.0,13273,68040,results/supplementary/global_prefix/logs/sequenceNurse-1/H84/result.json
+sequenceNurse-1,global_prefix,,1,100,one,,complete,1,0.146370849,72.4,19108,99374,results/supplementary/global_prefix/logs/sequenceNurse-1/H100/result.json
+sequenceNurse-1,global_prefix,,1,112,one,,complete,1,0.172419692,70.4,23363,122412,results/supplementary/global_prefix/logs/sequenceNurse-1/H112/result.json
+sequenceNurse-1,global_prefix,,1,140,one,,complete,1,0.236777614,103.1,36285,192614,results/supplementary/global_prefix/logs/sequenceNurse-1/H140/result.json
+sequenceNurse-1,global_prefix,,1,168,one,,complete,1,0.337117636,122.7,52039,278640,results/supplementary/global_prefix/logs/sequenceNurse-1/H168/result.json
+sequenceNurse-N,global_prefix,,30,40,one,,complete,1,4.429792982,218.8,111990,488010,results/supplementary/global_prefix/logs/sequenceNurse-N/N30_H40/result.json
+sequenceNurse-N,global_prefix,,30,60,one,,complete,1,8.743378981,419.1,234870,1107420,results/supplementary/global_prefix/logs/sequenceNurse-N/N30_H60/result.json
+sequenceNurse-N,global_prefix,,30,80,one,,complete,1,14.585333341,696.2,394380,1932990,results/supplementary/global_prefix/logs/sequenceNurse-N/N30_H80/result.json
+sequenceNurse-N,global_prefix,,30,84,one,,complete,1,44.562222314,736.2,424398,2088342,results/supplementary/global_prefix/logs/sequenceNurse-N/N30_H84/result.json
+sequenceNurse-N,global_prefix,,30,100,one,,complete,1,36.402486321,981.6,604440,3037320,results/supplementary/global_prefix/logs/sequenceNurse-N/N30_H100/result.json
+sequenceNurse-N,global_prefix,,30,112,one,,complete,1,49.977495058,1197.2,735834,3735216,results/supplementary/global_prefix/logs/sequenceNurse-N/N30_H112/result.json
+sequenceNurse-N,global_prefix,,30,140,one,,complete,1,63.216750109,1846.1,1132230,5856960,results/supplementary/global_prefix/logs/sequenceNurse-N/N30_H140/result.json
+sequenceNurse-N,global_prefix,,30,168,one,,complete,1,285.631249027,2708.4,1613586,8453454,results/supplementary/global_prefix/logs/sequenceNurse-N/N30_H168/result.json
+sequenceNurse-N,global_prefix,,40,40,one,,complete,1,6.226103778,279.8,157160,666520,results/supplementary/global_prefix/logs/sequenceNurse-N/N40_H40/result.json
+sequenceNurse-N,global_prefix,,40,60,one,,complete,1,13.301558189,563.1,324920,1500320,results/supplementary/global_prefix/logs/sequenceNurse-N/N40_H60/result.json
+sequenceNurse-N,global_prefix,,40,80,one,,complete,1,43.845125654,896.2,541520,2609000,results/supplementary/global_prefix/logs/sequenceNurse-N/N40_H80/result.json
+sequenceNurse-N,global_prefix,,40,84,one,,complete,1,47.196141032,944.8,582328,2817720,results/supplementary/global_prefix/logs/sequenceNurse-N/N40_H84/result.json
+sequenceNurse-N,global_prefix,,40,100,one,,complete,1,60.778843293,1373.6,825520,4089360,results/supplementary/global_prefix/logs/sequenceNurse-N/N40_H100/result.json
+sequenceNurse-N,global_prefix,,40,112,one,,complete,1,64.78676664,1631.9,1003064,5024640,results/supplementary/global_prefix/logs/sequenceNurse-N/N40_H112/result.json
+sequenceNurse-N,global_prefix,,40,140,one,,complete,1,301.426602115,2418.2,1537080,7864720,results/supplementary/global_prefix/logs/sequenceNurse-N/N40_H140/result.json
+sequenceNurse-N,global_prefix,,40,168,one,,complete,1,297.858098838,3513.8,2184376,11337800,results/supplementary/global_prefix/logs/sequenceNurse-N/N40_H168/result.json
+sequenceNurse-N,global_prefix,,50,40,one,,complete,1,7.569330499,352.1,201970,844070,results/supplementary/global_prefix/logs/sequenceNurse-N/N50_H40/result.json
+sequenceNurse-N,global_prefix,,50,60,one,,complete,1,14.095453634,679.5,414430,1891780,results/supplementary/global_prefix/logs/sequenceNurse-N/N50_H60/result.json
+sequenceNurse-N,global_prefix,,50,80,one,,complete,1,47.205357226,1066.3,687940,3283090,results/supplementary/global_prefix/logs/sequenceNurse-N/N50_H80/result.json
+sequenceNurse-N,global_prefix,,50,84,one,,complete,1,63.102549311,1170.2,739502,3545082,results/supplementary/global_prefix/logs/sequenceNurse-N/N50_H84/result.json
+sequenceNurse-N,global_prefix,,50,100,one,,complete,1,332.237061407,1650.0,1045700,5139000,results/supplementary/global_prefix/logs/sequenceNurse-N/N50_H100/result.json
+sequenceNurse-N,global_prefix,,50,112,one,,complete,1,357.676279986,2019.9,1269286,6311376,results/supplementary/global_prefix/logs/sequenceNurse-N/N50_H112/result.json
+sequenceNurse-N,global_prefix,,50,140,one,,complete,1,114.399706655,3094.7,1940670,9869120,results/supplementary/global_prefix/logs/sequenceNurse-N/N50_H140/result.json
+sequenceNurse-N,global_prefix,,50,168,one,,complete,1,342.267721761,4321.7,2753654,14218114,results/supplementary/global_prefix/logs/sequenceNurse-N/N50_H168/result.json
+sequenceNurse-N,global_prefix,,60,40,one,,complete,1,9.182185863,429.3,254100,1036500,results/supplementary/global_prefix/logs/sequenceNurse-N/N60_H40/result.json
+sequenceNurse-N,global_prefix,,60,60,one,,complete,1,50.866049923,829.5,514920,2305560,results/supplementary/global_prefix/logs/sequenceNurse-N/N60_H60/result.json
+sequenceNurse-N,global_prefix,,60,80,one,,complete,1,64.152817693,1360.7,849000,3986940,results/supplementary/global_prefix/logs/sequenceNurse-N/N60_H80/result.json
+sequenceNurse-N,global_prefix,,60,84,one,,complete,1,71.758585996,1428.0,912048,4303692,results/supplementary/global_prefix/logs/sequenceNurse-N/N60_H84/result.json
+sequenceNurse-N,global_prefix,,60,100,one,,complete,1,414.17735685,2033.1,1284180,6225840,results/supplementary/global_prefix/logs/sequenceNurse-N/N60_H100/result.json
+sequenceNurse-N,global_prefix,,60,112,one,,complete,1,309.73081785,2403.6,1556004,7639776,results/supplementary/global_prefix/logs/sequenceNurse-N/N60_H112/result.json
+sequenceNurse-N,global_prefix,,60,140,one,,complete,1,342.375569288,3694.0,2369880,11925600,results/supplementary/global_prefix/logs/sequenceNurse-N/N60_H140/result.json
+sequenceNurse-N,global_prefix,,60,168,one,,complete,1,410.024868479,5221.1,3353676,17160924,results/supplementary/global_prefix/logs/sequenceNurse-N/N60_H168/result.json
+sequenceNurse-N,global_prefix,,70,40,one,,complete,1,12.301590914,498.3,304190,1224610,results/supplementary/global_prefix/logs/sequenceNurse-N/N70_H40/result.json
+sequenceNurse-N,global_prefix,,70,60,one,,complete,1,46.840776794,951.1,612350,2712860,results/supplementary/global_prefix/logs/sequenceNurse-N/N70_H60/result.json
+sequenceNurse-N,global_prefix,,70,80,one,,complete,1,75.244866234,1530.2,1005980,4682150,results/supplementary/global_prefix/logs/sequenceNurse-N/N70_H80/result.json
+sequenceNurse-N,global_prefix,,70,84,one,,complete,1,78.75255137,1684.2,1080310,5053230,results/supplementary/global_prefix/logs/sequenceNurse-N/N70_H84/result.json
+sequenceNurse-N,global_prefix,,70,100,one,,complete,1,287.047337624,2324.4,1517560,7301880,results/supplementary/global_prefix/logs/sequenceNurse-N/N70_H100/result.json
+sequenceNurse-N,global_prefix,,70,112,one,,complete,1,304.110069397,2881.8,1837010,8956080,results/supplementary/global_prefix/logs/sequenceNurse-N/N70_H112/result.json
+sequenceNurse-N,global_prefix,,70,140,one,,complete,1,409.395884082,4950.6,2791950,13966960,results/supplementary/global_prefix/logs/sequenceNurse-N/N70_H140/result.json
+sequenceNurse-N,global_prefix,,70,168,one,,timeout,,,6755.0,3945130,20085590,results/supplementary/global_prefix/logs/sequenceNurse-N/N70_H168/result.json
+sequenceNurse-N,global_prefix,,80,40,one,,complete,1,14.546771711,572.9,363280,1430960,results/supplementary/global_prefix/logs/sequenceNurse-N/N80_H40/result.json
+sequenceNurse-N,global_prefix,,80,60,one,,complete,1,57.972552089,1061.1,723280,3147520,results/supplementary/global_prefix/logs/sequenceNurse-N/N80_H60/result.json
+sequenceNurse-N,global_prefix,,80,80,one,,complete,1,408.034329864,1765.8,1180960,5413840,results/supplementary/global_prefix/logs/sequenceNurse-N/N80_H80/result.json
+sequenceNurse-N,global_prefix,,80,84,one,,complete,1,85.485815226,1902.5,1267472,5841072,results/supplementary/global_prefix/logs/sequenceNurse-N/N80_H84/result.json
+sequenceNurse-N,global_prefix,,80,100,one,,complete,1,109.239560949,2770.2,1773440,8423520,results/supplementary/global_prefix/logs/sequenceNurse-N/N80_H100/result.json
+sequenceNurse-N,global_prefix,,80,112,one,,complete,1,359.96204092,3307.9,2143216,10323456,results/supplementary/global_prefix/logs/sequenceNurse-N/N80_H112/result.json
+sequenceNurse-N,global_prefix,,80,140,one,,timeout,,,5457.9,3245520,16072160,results/supplementary/global_prefix/logs/sequenceNurse-N/N80_H140/result.json
+sequenceNurse-N,global_prefix,,80,168,one,,timeout,,,7710.3,4574384,23086864,results/supplementary/global_prefix/logs/sequenceNurse-N/N80_H168/result.json
+sequenceNurse-N,global_prefix,,100,40,one,,complete,1,45.685059671,722.4,484700,1849900,results/supplementary/global_prefix/logs/sequenceNurse-N/N100_H40/result.json
+sequenceNurse-N,global_prefix,,100,60,one,,complete,1,73.714324362,1399.0,950000,4026200,results/supplementary/global_prefix/logs/sequenceNurse-N/N100_H60/result.json
+sequenceNurse-N,global_prefix,,100,80,one,,complete,1,438.926147605,2243.0,1537400,6889700,results/supplementary/global_prefix/logs/sequenceNurse-N/N100_H80/result.json
+sequenceNurse-N,global_prefix,,100,84,one,,complete,1,117.714051764,2510.9,1648600,7429860,results/supplementary/global_prefix/logs/sequenceNurse-N/N100_H84/result.json
+sequenceNurse-N,global_prefix,,100,100,one,,complete,1,349.401019797,3727.7,2293300,10682400,results/supplementary/global_prefix/logs/sequenceNurse-N/N100_H100/result.json
+sequenceNurse-N,global_prefix,,100,112,one,,timeout,,,4199.2,2764700,13075680,results/supplementary/global_prefix/logs/sequenceNurse-N/N100_H112/result.json
+sequenceNurse-N,global_prefix,,100,140,one,,complete,1,480.048842822,6249.5,4164000,20304400,results/supplementary/global_prefix/logs/sequenceNurse-N/N100_H140/result.json
+sequenceNurse-N,global_prefix,,100,168,one,,timeout,,,8669.7,5846500,29115620,results/supplementary/global_prefix/logs/sequenceNurse-N/N100_H168/result.json
+sequenceNurse-N,global_prefix,,120,40,one,,complete,1,59.489440087,880.9,618360,2293320,results/supplementary/global_prefix/logs/sequenceNurse-N/N120_H40/result.json
+sequenceNurse-N,global_prefix,,120,60,one,,complete,1,114.719052581,1886.9,1195080,4941600,results/supplementary/global_prefix/logs/sequenceNurse-N/N120_H60/result.json
+sequenceNurse-N,global_prefix,,120,80,one,,complete,1,440.732624219,2817.7,1918320,8414520,results/supplementary/global_prefix/logs/sequenceNurse-N/N120_H80/result.json
+sequenceNurse-N,global_prefix,,120,84,one,,complete,1,374.051136286,3311.7,2055432,9070056,results/supplementary/global_prefix/logs/sequenceNurse-N/N120_H84/result.json
+sequenceNurse-N,global_prefix,,120,100,one,,complete,1,519.680594393,4681.0,2843760,13002480,results/supplementary/global_prefix/logs/sequenceNurse-N/N120_H100/result.json
+sequenceNurse-N,global_prefix,,120,112,one,,timeout,,,5069.8,3420456,15896448,results/supplementary/global_prefix/logs/sequenceNurse-N/N120_H112/result.json
+sequenceNurse-N,global_prefix,,120,140,one,,timeout,,,7564.5,5125320,24622320,results/supplementary/global_prefix/logs/sequenceNurse-N/N120_H140/result.json
+sequenceNurse-N,global_prefix,,120,168,one,,timeout,,,11613.2,7170024,35247192,results/supplementary/global_prefix/logs/sequenceNurse-N/N120_H168/result.json
+singleNurse-all (BC),global_prefix,1,1,40,all,projected,complete,2284,0.18383034,42.7,1623,7011,results/supplementary/global_prefix/logs/singleNurse-all-bc/C1_H40/result.json
+singleNurse-all (BC),global_prefix,1,1,50,all,projected,complete,4575,0.456948055,44.5,2520,11144,results/supplementary/global_prefix/logs/singleNurse-all-bc/C1_H50/result.json
+singleNurse-all (BC),global_prefix,1,1,60,all,projected,complete,6567,0.848699437,46.2,3613,16215,results/supplementary/global_prefix/logs/singleNurse-all-bc/C1_H60/result.json
+singleNurse-all (BC),global_prefix,1,1,70,all,projected,complete,2810,0.486480344,48.5,4902,22308,results/supplementary/global_prefix/logs/singleNurse-all-bc/C1_H70/result.json
+singleNurse-all (BC),global_prefix,1,1,80,all,projected,complete,730,0.236806974,50.1,6348,29148,results/supplementary/global_prefix/logs/singleNurse-all-bc/C1_H80/result.json
+singleNurse-all (BC),global_prefix,2,1,40,all,projected,complete,3,0.052914692,42.6,1600,6898,results/supplementary/global_prefix/logs/singleNurse-all-bc/C2_H40/result.json
+singleNurse-all (BC),global_prefix,2,1,50,all,projected,complete,3,0.060202091,43.8,2478,10938,results/supplementary/global_prefix/logs/singleNurse-all-bc/C2_H50/result.json
+singleNurse-all (BC),global_prefix,2,1,60,all,projected,complete,3,0.082576466,44.9,3547,15891,results/supplementary/global_prefix/logs/singleNurse-all-bc/C2_H60/result.json
+singleNurse-all (BC),global_prefix,2,1,70,all,projected,complete,3,0.09626411,39.4,4785,21733,results/supplementary/global_prefix/logs/singleNurse-all-bc/C2_H70/result.json
+singleNurse-all (BC),global_prefix,2,1,80,all,projected,complete,3,0.127693807,44.5,6207,28453,results/supplementary/global_prefix/logs/singleNurse-all-bc/C2_H80/result.json
+singleNurse-all (BC),global_prefix,3,1,40,all,projected,complete,137593,10.620501652,63.1,1642,7068,results/supplementary/global_prefix/logs/singleNurse-all-bc/C3_H40/result.json
+singleNurse-all (BC),global_prefix,3,1,50,all,projected,complete,388726,74.889528567,193.5,2543,11211,results/supplementary/global_prefix/logs/singleNurse-all-bc/C3_H50/result.json
+singleNurse-all (BC),global_prefix,3,1,60,all,projected,complete,718564,169.58616853,378.1,3640,16292,results/supplementary/global_prefix/logs/singleNurse-all-bc/C3_H60/result.json
+singleNurse-all (BC),global_prefix,3,1,70,all,projected,complete,105618,17.4365699,67.4,4933,22395,results/supplementary/global_prefix/logs/singleNurse-all-bc/C3_H70/result.json
+singleNurse-all (BC),global_prefix,3,1,80,all,projected,complete,22650,4.515951397,53.7,6405,29353,results/supplementary/global_prefix/logs/singleNurse-all-bc/C3_H80/result.json
+singleNurse-all (Tab),global_prefix,1,1,40,all,tabularallsat,complete,2284,0.464272284,45.5,1623,7011,results/supplementary/global_prefix/logs/singleNurse-all-tab/C1_H40/result.json
+singleNurse-all (Tab),global_prefix,1,1,50,all,tabularallsat,complete,4575,2.44649369,49.2,2520,11144,results/supplementary/global_prefix/logs/singleNurse-all-tab/C1_H50/result.json
+singleNurse-all (Tab),global_prefix,1,1,60,all,tabularallsat,complete,6567,0.769522068,47.5,3613,16215,results/supplementary/global_prefix/logs/singleNurse-all-tab/C1_H60/result.json
+singleNurse-all (Tab),global_prefix,1,1,70,all,tabularallsat,complete,2810,0.812288299,49.0,4902,22308,results/supplementary/global_prefix/logs/singleNurse-all-tab/C1_H70/result.json
+singleNurse-all (Tab),global_prefix,1,1,80,all,tabularallsat,complete,730,0.699981718,49.3,6348,29148,results/supplementary/global_prefix/logs/singleNurse-all-tab/C1_H80/result.json
+singleNurse-all (Tab),global_prefix,2,1,40,all,tabularallsat,complete,3,1.130369157,46.8,1600,6898,results/supplementary/global_prefix/logs/singleNurse-all-tab/C2_H40/result.json
+singleNurse-all (Tab),global_prefix,2,1,50,all,tabularallsat,complete,3,42.876938838,73.3,2478,10938,results/supplementary/global_prefix/logs/singleNurse-all-tab/C2_H50/result.json
+singleNurse-all (Tab),global_prefix,2,1,60,all,tabularallsat,complete,3,52.35049462,74.3,3547,15891,results/supplementary/global_prefix/logs/singleNurse-all-tab/C2_H60/result.json
+singleNurse-all (Tab),global_prefix,2,1,70,all,tabularallsat,complete,3,75.115491397,78.9,4785,21733,results/supplementary/global_prefix/logs/singleNurse-all-tab/C2_H70/result.json
+singleNurse-all (Tab),global_prefix,2,1,80,all,tabularallsat,complete,3,81.970700543,78.8,6207,28453,results/supplementary/global_prefix/logs/singleNurse-all-tab/C2_H80/result.json
+singleNurse-all (Tab),global_prefix,3,1,40,all,tabularallsat,complete,137593,1.991195041,45.5,1642,7068,results/supplementary/global_prefix/logs/singleNurse-all-tab/C3_H40/result.json
+singleNurse-all (Tab),global_prefix,3,1,50,all,tabularallsat,complete,388726,6.817408867,46.8,2543,11211,results/supplementary/global_prefix/logs/singleNurse-all-tab/C3_H50/result.json
+singleNurse-all (Tab),global_prefix,3,1,60,all,tabularallsat,complete,718564,15.069260458,47.8,3640,16292,results/supplementary/global_prefix/logs/singleNurse-all-tab/C3_H60/result.json
+singleNurse-all (Tab),global_prefix,3,1,70,all,tabularallsat,complete,105618,5.089957441,50.5,4933,22395,results/supplementary/global_prefix/logs/singleNurse-all-tab/C3_H70/result.json
+singleNurse-all (Tab),global_prefix,3,1,80,all,tabularallsat,complete,22650,11.101152394,61.9,6405,29353,results/supplementary/global_prefix/logs/singleNurse-all-tab/C3_H80/result.json
+singleNurse-one,global_prefix,1,1,40,one,,complete,1,0.041019011,24.0,1623,7011,results/supplementary/global_prefix/logs/singleNurse-one/C1_H40/result.json
+singleNurse-one,global_prefix,1,1,50,one,,complete,1,0.045333499,43.7,2520,11144,results/supplementary/global_prefix/logs/singleNurse-one/C1_H50/result.json
+singleNurse-one,global_prefix,1,1,60,one,,complete,1,0.058128757,44.2,3613,16215,results/supplementary/global_prefix/logs/singleNurse-one/C1_H60/result.json
+singleNurse-one,global_prefix,1,1,70,one,,complete,1,0.071870659,44.2,4902,22308,results/supplementary/global_prefix/logs/singleNurse-one/C1_H70/result.json
+singleNurse-one,global_prefix,1,1,80,one,,complete,1,0.089827687,45.3,6348,29148,results/supplementary/global_prefix/logs/singleNurse-one/C1_H80/result.json
+singleNurse-one,global_prefix,2,1,40,one,,complete,1,0.047919912,42.4,1600,6898,results/supplementary/global_prefix/logs/singleNurse-one/C2_H40/result.json
+singleNurse-one,global_prefix,2,1,50,one,,complete,1,0.059292996,43.9,2478,10938,results/supplementary/global_prefix/logs/singleNurse-one/C2_H50/result.json
+singleNurse-one,global_prefix,2,1,60,one,,complete,1,0.073853959,44.9,3547,15891,results/supplementary/global_prefix/logs/singleNurse-one/C2_H60/result.json
+singleNurse-one,global_prefix,2,1,70,one,,complete,1,0.085949575,45.1,4785,21733,results/supplementary/global_prefix/logs/singleNurse-one/C2_H70/result.json
+singleNurse-one,global_prefix,2,1,80,one,,complete,1,0.114293102,45.5,6207,28453,results/supplementary/global_prefix/logs/singleNurse-one/C2_H80/result.json
+singleNurse-one,global_prefix,3,1,40,one,,complete,1,0.04187272,24.1,1642,7068,results/supplementary/global_prefix/logs/singleNurse-one/C3_H40/result.json
+singleNurse-one,global_prefix,3,1,50,one,,complete,1,0.048009893,43.8,2543,11211,results/supplementary/global_prefix/logs/singleNurse-one/C3_H50/result.json
+singleNurse-one,global_prefix,3,1,60,one,,complete,1,0.048725352,44.3,3640,16292,results/supplementary/global_prefix/logs/singleNurse-one/C3_H60/result.json
+singleNurse-one,global_prefix,3,1,70,one,,complete,1,0.067795096,44.2,4933,22395,results/supplementary/global_prefix/logs/singleNurse-one/C3_H70/result.json
+singleNurse-one,global_prefix,3,1,80,one,,complete,1,0.080173924,45.3,6405,29353,results/supplementary/global_prefix/logs/singleNurse-one/C3_H80/result.json

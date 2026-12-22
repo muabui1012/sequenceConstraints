@@ -1,0 +1,112 @@
+% Sequence-N runtime. The Python adapter validates the original JSON first.
+
+run_sequence_nurse_n_picat_cli(["stdin_instance"], NumShifts) =>
+    statistics(runtime, [StartTime,_]),
+    statistics(backtracks, StartBacktracks),
+    Data = read_term(stdin),
+    if not list(Data) then throw($invalid_instance_transport) end,
+    if length(Data) != 4 then throw($invalid_instance_transport) end,
+    [Nurses,Horizon,HardOff,Demand] = Data,
+    validate_sequence_nurse_n_picat_data(Nurses, Horizon, NumShifts, HardOff, Demand),
+    sequence_nurse_n_picat_model_size(Nurses, Horizon, NumShifts, HardOff, NumVariables, NumConstraints),
+    if build_sequence_nurse_n_picat(Nurses, Horizon, NumShifts, HardOff, Demand, Schedule, BuiltConstraints) then
+        if BuiltConstraints != NumConstraints then throw($invalid_model_size) end,
+        emit_model_statistics(NumVariables, NumConstraints),
+        solve_sequence_nurse_n_picat(Schedule, Nurses, Horizon, NumShifts, NumSolutions, Decoded, Status)
+    else
+        % Failed posting proves inconsistency; exceptions/stops do not use this branch.
+        emit_model_statistics(NumVariables, NumConstraints),
+        NumSolutions = 0,
+        Decoded = null,
+        Status = infeasible
+    end,
+    statistics(backtracks, EndBacktracks),
+    statistics(runtime, [EndTime,_]),
+    printf("\"time_ms\" : %d%n", EndTime-StartTime),
+    println("\"time_kind\" : cpu"),
+    printf("\"solns\" : %d%n", NumSolutions),
+    printf("\"schedule\" : %w%n", Decoded),
+    printf("\"picat_status\" : %w%n", Status),
+    printf("\"picat_backtracks\" : %d%n", EndBacktracks-StartBacktracks).
+run_sequence_nurse_n_picat_cli(["stdin_base"], NumShifts) =>
+    statistics(runtime, [StartTime,_]),
+    statistics(backtracks, StartBacktracks),
+    Data = read_term(stdin),
+    if not list(Data) then throw($invalid_instance_transport) end,
+    if length(Data) != 2 then throw($invalid_instance_transport) end,
+    [Nurses,Horizon] = Data,
+    validate_sequence_nurse_n_picat_base_dimensions(Nurses, Horizon, NumShifts),
+    sequence_nurse_model_size(Horizon, NumShifts, _, PerNurse),
+    NumVariables = Nurses*Horizon*NumShifts,
+    NumConstraints = Nurses*PerNurse,
+    if build_sequence_nurse_n_picat_base(Nurses, Horizon, NumShifts, Schedule, BuiltConstraints) then
+        if BuiltConstraints != NumConstraints then throw($invalid_model_size) end,
+        emit_model_statistics(NumVariables, NumConstraints),
+        solve_sequence_nurse_n_picat(Schedule, Nurses, Horizon, NumShifts, NumSolutions, Decoded, Status)
+    else
+        emit_model_statistics(NumVariables, NumConstraints),
+        NumSolutions = 0,
+        Decoded = null,
+        Status = infeasible
+    end,
+    statistics(backtracks, EndBacktracks),
+    statistics(runtime, [EndTime,_]),
+    printf("\"time_ms\" : %d%n", EndTime-StartTime),
+    println("\"time_kind\" : cpu"),
+    printf("\"solns\" : %d%n", NumSolutions),
+    printf("\"schedule\" : %w%n", Decoded),
+    printf("\"picat_status\" : %w%n", Status),
+    printf("\"picat_backtracks\" : %d%n", EndBacktracks-StartBacktracks).
+run_sequence_nurse_n_picat_cli(["stdin_shift_off_instance"], NumShifts) =>
+    statistics(runtime, [StartTime,_]),
+    statistics(backtracks, StartBacktracks),
+    Data = read_term(stdin),
+    if not list(Data) then throw($invalid_instance_transport) end,
+    if length(Data) != 6 then throw($invalid_instance_transport) end,
+    [Nurses,Horizon,HardShiftOff,Demand,ShiftOffEnabled,DemandEnabled] = Data,
+    validate_sequence_nurse_n_picat_shift_off_data(Nurses, Horizon, NumShifts, HardShiftOff, Demand, ShiftOffEnabled, DemandEnabled),
+    sequence_nurse_n_picat_shift_off_model_size(Nurses, Horizon, NumShifts, HardShiftOff, Demand, ShiftOffEnabled, DemandEnabled, NumVariables, NumConstraints),
+    if build_sequence_nurse_n_picat_shift_off(Nurses, Horizon, NumShifts, HardShiftOff, Demand, ShiftOffEnabled, DemandEnabled, Schedule, BuiltConstraints) then
+        if BuiltConstraints != NumConstraints then throw($invalid_model_size) end,
+        emit_model_statistics(NumVariables, NumConstraints),
+        solve_sequence_nurse_n_picat(Schedule, Nurses, Horizon, NumShifts, NumSolutions, Decoded, Status)
+    else
+        emit_model_statistics(NumVariables, NumConstraints),
+        NumSolutions = 0,
+        Decoded = null,
+        Status = infeasible
+    end,
+    statistics(backtracks, EndBacktracks),
+    statistics(runtime, [EndTime,_]),
+    printf("\"time_ms\" : %d%n", EndTime-StartTime),
+    println("\"time_kind\" : cpu"),
+    printf("\"solns\" : %d%n", NumSolutions),
+    printf("\"schedule\" : %w%n", Decoded),
+    printf("\"picat_status\" : %w%n", Status),
+    printf("\"picat_backtracks\" : %d%n", EndBacktracks-StartBacktracks).
+run_sequence_nurse_n_picat_cli(Args, _) =>
+    throw($invalid_arguments(Args)).
+
+solve_sequence_nurse_n_picat(Schedule, Nurses, Horizon, NumShifts, NumSolutions, Decoded, Status) =>
+    Vars = [Schedule[N,D,S] : N in 1..Nurses, D in 1..Horizon, S in 1..NumShifts],
+    if solve(Vars) then
+        NumSolutions = 1,
+        Decoded = decode_sequence_nurse_n_picat(Schedule, Nurses, Horizon, NumShifts),
+        Status = feasible
+    else
+        NumSolutions = 0,
+        Decoded = null,
+        Status = infeasible
+    end.
+
+decode_sequence_nurse_n_picat(Schedule, Nurses, Horizon, NumShifts) = Decoded =>
+    Decoded = new_list(Nurses),
+    foreach (N in 1..Nurses)
+        Row = nurse_picat_view(Schedule, N, Horizon, NumShifts),
+        Decoded[N] = decode_schedule(Row, Horizon, NumShifts)
+    end.
+
+report_sequence_nurse_n_picat_error(Error) =>
+    printf(stderr, "ERROR: %w%n", Error),
+    println(stderr, "Use python -B -m src.sequence_nurse_n.picat[_3vars] (--instance PATH | --nurses N --horizon H) [--picat-bin PATH]"),
+    abort.

@@ -1,0 +1,142 @@
+% Sequence-N predicates; include after the original Sequence-1 predicates.
+
+validate_sequence_nurse_n_picat_base_dimensions(Nurses, Horizon, NumShifts) =>
+    if integer(Nurses), Nurses >= 2, integer(Horizon), Horizon >= 28,
+       (NumShifts == 3; NumShifts == 4) then true
+    else throw($invalid_instance_dimensions) end.
+
+build_sequence_nurse_n_picat_base(Nurses, Horizon, NumShifts, Schedule, NumConstraints) =>
+    validate_sequence_nurse_n_picat_base_dimensions(Nurses, Horizon, NumShifts),
+    Schedule = new_array(Nurses, Horizon, NumShifts),
+    foreach (N in 1..Nurses)
+        Row = nurse_picat_view(Schedule, N, Horizon, NumShifts),
+        build_sequence_nurse_picat(Horizon, NumShifts, Row, _)
+    end,
+    sequence_nurse_model_size(Horizon, NumShifts, _, PerNurse),
+    NumConstraints = Nurses*PerNurse.
+
+validate_sequence_nurse_n_picat_data(Nurses, Horizon, NumShifts, HardOff, Demand) =>
+    if integer(Nurses), Nurses >= 2, integer(Horizon), Horizon >= 28,
+       (NumShifts == 3; NumShifts == 4), list(HardOff), length(HardOff) == Nurses,
+       list(Demand), length(Demand) == Horizon then
+        true
+    else
+        throw($invalid_instance_dimensions)
+    end,
+    foreach (Dates in HardOff)
+        if not list(Dates) then throw($invalid_hard_off) end,
+        if length(Dates) != (Horizon+9)//10 then throw($invalid_hard_off_count) end,
+        Previous = 0,
+        foreach (Date in Dates)
+            if integer(Date), Date > Previous, Date =< Horizon then
+                Previous := Date
+            else
+                throw($invalid_hard_off_position)
+            end
+        end
+    end,
+    foreach (Requested in Demand)
+        if not list(Requested) then throw($invalid_demand) end,
+        if length(Requested) != 3 then throw($invalid_demand) end,
+        foreach (Value in Requested)
+            if integer(Value), Value == Nurses//5 then true else throw($invalid_demand) end
+        end
+    end.
+
+sequence_nurse_n_picat_model_size(Nurses, Horizon, NumShifts, HardOff, NumVariables, NumConstraints) =>
+    sequence_nurse_model_size(Horizon, NumShifts, _, PerNurse),
+    NumVariables = Nurses*Horizon*NumShifts,
+    NumConstraints = Nurses*PerNurse + sum([length(Dates) : Dates in HardOff]) + 3*Horizon.
+
+nurse_picat_view(Schedule, Nurse, Horizon, NumShifts) = Row =>
+    % Array cells alias the original 3D variables, including in the ground audit.
+    Row = new_array(Horizon, NumShifts),
+    foreach (D in 1..Horizon, S in 1..NumShifts)
+        Row[D,S] = Schedule[Nurse,D,S]
+    end.
+
+post_sequence_nurse_n_picat_hard_off(Schedule, Nurses, NumShifts, HardOff) =>
+    foreach (N in 1..Nurses, D in HardOff[N])
+        if NumShifts == 4 then
+            Schedule[N,D,4] #= 1
+        else
+            sum([Schedule[N,D,S] : S in 1..3]) #= 0
+        end
+    end.
+
+post_sequence_nurse_n_picat_demand(Schedule, Nurses, Horizon, Demand) =>
+    foreach (D in 1..Horizon)
+        Requested = Demand[D],
+        foreach (S in 1..3)
+            sum([Schedule[N,D,S] : N in 1..Nurses]) #>= Requested[S]
+        end
+    end.
+
+build_sequence_nurse_n_picat(Nurses, Horizon, NumShifts, HardOff, Demand, Schedule, NumConstraints) =>
+    validate_sequence_nurse_n_picat_data(Nurses, Horizon, NumShifts, HardOff, Demand),
+    build_sequence_nurse_n_picat_base(Nurses, Horizon, NumShifts, Schedule, _),
+    post_sequence_nurse_n_picat_hard_off(Schedule, Nurses, NumShifts, HardOff),
+    post_sequence_nurse_n_picat_demand(Schedule, Nurses, Horizon, Demand),
+    sequence_nurse_n_picat_model_size(Nurses, Horizon, NumShifts, HardOff, _, NumConstraints).
+
+% Separate shift-off contract: masks keep one forbidden working shift per date.
+validate_sequence_nurse_n_picat_shift_off_data(Nurses, Horizon, NumShifts, HardShiftOff, Demand, ShiftOffEnabled, DemandEnabled) =>
+    validate_sequence_nurse_n_picat_base_dimensions(Nurses, Horizon, NumShifts),
+    if integer(ShiftOffEnabled), (ShiftOffEnabled == 0; ShiftOffEnabled == 1),
+       integer(DemandEnabled), (DemandEnabled == 0; DemandEnabled == 1),
+       list(HardShiftOff), length(HardShiftOff) == Nurses,
+       list(Demand), length(Demand) == Horizon then true
+    else throw($invalid_shift_off_transport) end,
+    foreach (Entries in HardShiftOff)
+        if not list(Entries) then throw($invalid_shift_off_mask) end,
+        Previous = 0,
+        foreach (Entry in Entries)
+            if not list(Entry) then throw($invalid_shift_off_entry) end,
+            if length(Entry) != 2 then throw($invalid_shift_off_entry) end,
+            [Day,Shift] = Entry,
+            if integer(Day), Day > Previous, Day =< Horizon,
+               integer(Shift), Shift >= 1, Shift =< 3 then Previous := Day
+            else throw($invalid_shift_off_position_or_shift) end
+        end
+    end,
+    foreach (Requested in Demand)
+        if not list(Requested) then throw($invalid_demand) end,
+        if length(Requested) != 3 then throw($invalid_demand) end,
+        foreach (Value in Requested)
+            if integer(Value), Value >= 0, Value =< Nurses then true else throw($invalid_demand) end
+        end
+    end.
+
+sequence_nurse_n_picat_shift_off_model_size(Nurses, Horizon, NumShifts, HardShiftOff, Demand, ShiftOffEnabled, DemandEnabled, NumVariables, NumConstraints) =>
+    sequence_nurse_model_size(Horizon, NumShifts, _, PerNurse),
+    NumVariables = Nurses*Horizon*NumShifts,
+    PositiveDemand = 0,
+    if DemandEnabled == 1 then
+        foreach (Requested in Demand, Value in Requested)
+            if Value > 0 then PositiveDemand := PositiveDemand+1 end
+        end
+    end,
+    NumConstraints = Nurses*PerNurse + ShiftOffEnabled*sum([length(Entries) : Entries in HardShiftOff]) + PositiveDemand.
+
+post_sequence_nurse_n_picat_hard_shift_off(Schedule, Nurses, HardShiftOff) =>
+    foreach (N in 1..Nurses, Entry in HardShiftOff[N])
+        [Day,Shift] = Entry,
+        Schedule[N,Day,Shift] #= 0
+    end.
+
+post_sequence_nurse_n_picat_positive_demand(Schedule, Nurses, Horizon, Demand) =>
+    foreach (D in 1..Horizon)
+        Requested = Demand[D],
+        foreach (S in 1..3)
+            if Requested[S] > 0 then
+                sum([Schedule[N,D,S] : N in 1..Nurses]) #>= Requested[S]
+            end
+        end
+    end.
+
+build_sequence_nurse_n_picat_shift_off(Nurses, Horizon, NumShifts, HardShiftOff, Demand, ShiftOffEnabled, DemandEnabled, Schedule, NumConstraints) =>
+    validate_sequence_nurse_n_picat_shift_off_data(Nurses, Horizon, NumShifts, HardShiftOff, Demand, ShiftOffEnabled, DemandEnabled),
+    build_sequence_nurse_n_picat_base(Nurses, Horizon, NumShifts, Schedule, _),
+    if ShiftOffEnabled == 1 then post_sequence_nurse_n_picat_hard_shift_off(Schedule, Nurses, HardShiftOff) end,
+    if DemandEnabled == 1 then post_sequence_nurse_n_picat_positive_demand(Schedule, Nurses, Horizon, Demand) end,
+    sequence_nurse_n_picat_shift_off_model_size(Nurses, Horizon, NumShifts, HardShiftOff, Demand, ShiftOffEnabled, DemandEnabled, _, NumConstraints).

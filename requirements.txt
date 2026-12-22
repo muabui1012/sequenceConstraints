@@ -1,0 +1,14 @@
+# Core SAT & PBLib encodings (used in paper experiments)
+python-sat==1.9.dev15
+pypblib==0.0.4
+psutil==7.2.2
+
+# Testing and figure/table regeneration
+pytest>=8.0
+matplotlib>=3.8
+pypdf>=4.0
+
+# Optional commercial solver Python bindings (require local solver installations & licenses)
+# gurobipy==13.0.3
+# cplex==22.2.0.1
+# docplex==2.32.264

@@ -1,0 +1,252 @@
+{
+  "schema_version": 2,
+  "status": "paper_profiles",
+  "source_snapshot": {
+    "repository": "https://bitbucket.org/ldmbouge/minicpp.git",
+    "tag": "v1.1",
+    "commit": "58e42e4c060b004f03150a66011e3aefd193255f",
+    "upstream_frontend": "minicpp/examples/mdd/amongNurse.cpp",
+    "project_profile_registry": "minicpp/examples/mdd/amongNurseProfiles.hpp"
+  },
+  "cli_contract": {
+    "preferred_style": "named_profile",
+    "template": "amongNurse --profile {profile_id} --class-id {class_id} --horizon {horizon} --run-mode {one|all}",
+    "legacy_style": "positional_concatenated_flags",
+    "argument_order": [
+      "w",
+      "m",
+      "r",
+      "i",
+      "c",
+      "h",
+      "n",
+      "na",
+      "d",
+      "ca",
+      "a",
+      "e",
+      "p",
+      "t",
+      "maxP",
+      "minP",
+      "wP",
+      "j"
+    ],
+    "placeholders": {
+      "class_id": [1, 2, 3],
+      "horizon": "instance value; paper reproduction uses 40"
+    }
+  },
+  "frontend_defaults": {
+    "w": 1,
+    "m": 1,
+    "r": 2147483647,
+    "i": 2147483647,
+    "c": 1,
+    "h": 40,
+    "n": 0,
+    "na": 1,
+    "d": 0,
+    "ca": 1,
+    "a": 1,
+    "e": 1,
+    "p": 0,
+    "t": 3,
+    "maxP": 0,
+    "minP": 0,
+    "wP": 0,
+    "j": 1
+  },
+  "profiles": [
+    {
+      "id": "classic",
+      "label": "Classic cumulative-sums baseline",
+      "args_template": [
+        "-w1",
+        "-m0",
+        "-r2147483647",
+        "-i2147483647",
+        "-c{class_id}",
+        "-h{horizon}"
+      ],
+      "native_command_template": [
+        "amongNurse",
+        "--profile",
+        "classic",
+        "--class-id",
+        "{class_id}",
+        "--horizon",
+        "{horizon}",
+        "--run-mode",
+        "{one|all}"
+      ],
+      "effective_max_refinements": null,
+      "defaulted_parameters": ["n", "na", "d", "ca", "a", "e", "p", "t", "maxP", "minP", "wP", "j"],
+      "basis": "Classic model in the 2020 paper; w, r, and i do not affect mode 0 and are materialized only because the current parser is positional.",
+      "paper_scope": {
+        "class_id": [1, 2, 3],
+        "horizon": 40
+      }
+    },
+    {
+      "id": "haddock_2020_width64",
+      "label": "HADDOCK 2020 representative at width 64",
+      "args_template": [
+        "-w64",
+        "-m1",
+        "-r0",
+        "-i5",
+        "-c{class_id}",
+        "-h{horizon}"
+      ],
+      "native_command_template": [
+        "amongNurse",
+        "--profile",
+        "haddock_2020_width64",
+        "--class-id",
+        "{class_id}",
+        "--horizon",
+        "{horizon}",
+        "--run-mode",
+        "{one|all}"
+      ],
+      "effective_max_refinements": 320,
+      "defaulted_parameters": ["n", "na", "d", "ca", "a", "e", "p", "t", "maxP", "minP", "wP", "j"],
+      "basis": "2020 paper: Among-MDD HADDOCK, reboot 0, classes C-I/C-II/C-III, horizon 40, and tested widths through 64. The paper does not state i=5; it comes from the accompanying v1.1 artifact scripts.",
+      "paper_scope": {
+        "class_id": [1, 2, 3],
+        "horizon": 40
+      }
+    },
+    {
+      "id": "haddock_2022_lr_minpi_approx_exact",
+      "label": "HADDOCK 2022 LR + MinPI-down, approximate then exact",
+      "args_template": [
+        "-w64",
+        "-m1",
+        "-r0",
+        "-i10",
+        "-c{class_id}",
+        "-h{horizon}",
+        "-n1",
+        "-na1",
+        "-d3",
+        "-ca1",
+        "-a1",
+        "-e1",
+        "-p0",
+        "-t3",
+        "-maxP0",
+        "-minP0",
+        "-wP0",
+        "-j1"
+      ],
+      "native_command_template": [
+        "amongNurse",
+        "--profile",
+        "haddock_2022_lr_minpi_approx_exact",
+        "--class-id",
+        "{class_id}",
+        "--horizon",
+        "{horizon}",
+        "--run-mode",
+        "{one|all}"
+      ],
+      "effective_max_refinements": 640,
+      "defaulted_parameters": ["na", "ca", "maxP", "minP", "wP", "j"],
+      "basis": "2022 Table 1 and Experiments 1-2: LR is highlighted as effective, MinPI-down is consistently effective, and the approximate-then-exact portfolio performs best among the tested equivalence choices at larger widths.",
+      "paper_scope": {
+        "class_id": [1, 2, 3],
+        "horizon": 40
+      }
+    },
+    {
+      "id": "haddock_2022_resw_first_exact",
+      "label": "HADDOCK 2022 resW-first with exact equivalence",
+      "args_template": [
+        "-w64",
+        "-m1",
+        "-r0",
+        "-i10",
+        "-c{class_id}",
+        "-h{horizon}",
+        "-n1",
+        "-na1",
+        "-d3",
+        "-ca1",
+        "-a0",
+        "-e1",
+        "-p0",
+        "-t3",
+        "-maxP1",
+        "-minP1",
+        "-wP0",
+        "-j1"
+      ],
+      "native_command_template": [
+        "amongNurse",
+        "--profile",
+        "haddock_2022_resw_first_exact",
+        "--class-id",
+        "{class_id}",
+        "--horizon",
+        "{horizon}",
+        "--run-mode",
+        "{one|all}"
+      ],
+      "effective_max_refinements": 640,
+      "defaulted_parameters": ["na", "ca", "e", "p", "t", "j"],
+      "basis": "2022 Experiment 3 and Figure 5: exact Q with LR and MinPI-down; resW first is best among the three tested constraint-group orderings for all three classes.",
+      "paper_scope": {
+        "class_id": [1, 2, 3],
+        "horizon": 40
+      }
+    },
+    {
+      "id": "haddock_legacy_project",
+      "label": "Historical project HADDOCK configuration",
+      "args_template": [
+        "-w64",
+        "-m1",
+        "-r5",
+        "-i10",
+        "-c{class_id}",
+        "-h{horizon}",
+        "-n3",
+        "-na1",
+        "-d3",
+        "-ca1",
+        "-a1",
+        "-e1",
+        "-p0",
+        "-t3",
+        "-maxP1",
+        "-minP1",
+        "-wP0",
+        "-j1"
+      ],
+      "native_command_template": [
+        "amongNurse",
+        "--profile",
+        "haddock_legacy_project",
+        "--class-id",
+        "{class_id}",
+        "--horizon",
+        "{horizon}",
+        "--run-mode",
+        "{one|all}"
+      ],
+      "effective_max_refinements": 640,
+      "defaulted_parameters": [],
+      "basis": "Exact intended tuple recorded by the old project runners. It is retained for continuity with historical experiments and must not be called an exact or best 2022-paper configuration.",
+      "legacy_one_solution_suffix": [
+        "-so1"
+      ],
+      "legacy_suffix_supported_by_upstream_v1_1": false
+    }
+  ],
+  "known_semantic_warning": {
+    "parameter": "i",
+    "message": "The upstream v1.1 amongNurse frontend passes width * i to MDDRelax. Therefore -w64 -i10 gives an engine limit of 640, although the 2022 paper says maximum refinement 10. The preliminary profiles preserve the v1.1 artifact behavior. The project native frontend now checks this multiplication and reports both the factor and effective engine value; no paper-semantic reinterpretation is made silently."
+  }
+}

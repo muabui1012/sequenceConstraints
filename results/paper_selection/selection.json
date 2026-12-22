@@ -1,0 +1,31 @@
+{
+  "selection_id": "stats_off_paper_selection_20261218",
+  "all_method_records": 1269,
+  "missing_ram_records": 0,
+  "preserved_methods": [
+    "classic",
+    "cplex_cp",
+    "cplex_mip",
+    "gurobi",
+    "haddock",
+    "picat_sat"
+  ],
+  "preserved_records": 1267,
+  "replaced_records": 2,
+  "selected_variants": {
+    "both_plus_plus": 117,
+    "cross_with_14_15": 117,
+    "de_bdd": 117,
+    "de_seqcounter": 117,
+    "de_totalizer": 117,
+    "noshare_plus_plus": 72
+  },
+  "selection_policy": "SAT stats off; Ladder/Separate/DE from 13 Dec; Cross with (14)-(15) from 14 Dec; DE-BDD singleNurse-one C1_H40 and C3_H40 rerun at runlim 2.0.0rc14 / 5 ms (18 Dec)",
+  "note": "Result JSON and runlim log files in results/logs/ have machine-specific local paths and hostname scrubbed; result_sha256 values in all_methods_data.csv match the sanitized files on disk and raw_result_sha256 values are recorded in sanitization_manifest.csv.",
+  "outputs": {
+    "all_methods_data.csv": "ed0cc6003def02f88484f3496bcb93b085e963dc05b9db32f5f24a75dcb9cf59",
+    "summary.csv": "03457e6d77cbc9983406faec4d5a9b20d980654af5709ebb70323e4e9298852d",
+    "replacement_manifest.csv": "dc8809ad63635f299395066af5a6f0a4c47a0339d76301ff83549783bddb2020",
+    "sanitization_manifest.csv": "efec164111785d22fed203747deb8f2b771b60a68ed6c7656dee4ed275e16651"
+  }
+}

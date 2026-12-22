@@ -1,0 +1,1026 @@
+diff --git a/examples/mdd/amongNurse.cpp b/examples/mdd/amongNurse.cpp
+index ae614194de52ea6e1ded50446e997107dda78d2b..67993739546ae2569e0e005bd5828bc61367c438 100644
+--- a/examples/mdd/amongNurse.cpp
++++ b/examples/mdd/amongNurse.cpp
+@@ -13,6 +13,13 @@
+  * Copyright (c)  2018. by Laurent Michel, Pierre Schaus, Pascal Van Hentenryck
+  */
+ 
++/*
++ * SequenceConstraint project modifications begin from the clean upstream v1.1
++ * snapshot 58e42e4c060b004f03150a66011e3aefd193255f.  See ../../UPSTREAM.md
++ * and amongNurseProfiles.hpp.  Git commit cf02712 preserves the unmodified
++ * upstream version for an exact diff.
++ */
++
+ #include <string>
+ #include <sstream>
+ #include <algorithm>
+@@ -26,6 +33,10 @@
+ #include <limits>
+ #include <iterator>
+ #include <climits>
++#include <chrono>
++#include <cstdint>
++#include <streambuf>
++#include <vector>
+ 
+ #include "solver.hpp"
+ #include "trailable.hpp"
+@@ -37,10 +48,60 @@
+ #include "mddrelax.hpp"
+ #include "mddConstraints.hpp"
+ #include "matrix.hpp"
++#include "amongNurseProfiles.hpp"
+ 
+ using namespace Factory;
+ using namespace std;
+ 
++namespace {
++
++class NullStreamBuffer : public std::streambuf {
++protected:
++   int overflow(int value) override { return traits_type::not_eof(value); }
++};
++
++class ScopedCoutSilencer {
++   NullStreamBuffer sink;
++   std::streambuf* original = nullptr;
++
++public:
++   explicit ScopedCoutSilencer(bool silence)
++   {
++      if (silence) original = std::cout.rdbuf(&sink);
++   }
++
++   void restore()
++   {
++      if (original != nullptr) {
++         std::cout.rdbuf(original);
++         original = nullptr;
++      }
++   }
++
++   ~ScopedCoutSilencer() { restore(); }
++};
++
++template <class Vec>
++std::vector<int> scheduleValues(const Vec& vars)
++{
++   std::vector<int> schedule;
++   schedule.reserve(vars.size());
++   for (const auto& variable : vars) schedule.push_back(variable->min());
++   return schedule;
++}
++
++void writeSchedule(std::ostream& output, const std::vector<int>& schedule)
++{
++   output << '[';
++   for (std::size_t i = 0; i < schedule.size(); ++i) {
++      if (i != 0) output << ',';
++      output << schedule[i];
++   }
++   output << ']';
++}
++
++} // namespace
++
+ template <class Vec>
+ Vec all(CPSolver::Ptr cp,const set<int>& over,const Vec& t)
+ {
+@@ -79,8 +140,11 @@ void addCumulSeq(CPSolver::Ptr cp, const Vec& vars, int N, int L, int U, const s
+   
+ }
+ 
+-MDDRelax* newMDDRelax(CPSolver::Ptr cp, int relaxSize, int maxRebootDistance, int maxSplitIter, int nodePriorityAggregateStrategy, int candidatePriorityAggregateStrategy, bool useApproxEquiv, bool approxThenExact, int maxPriority) {
+-   auto mdd = new MDDRelax(cp,relaxSize,maxRebootDistance, relaxSize * maxSplitIter, approxThenExact, maxPriority);
++MDDRelax* newMDDRelax(CPSolver::Ptr cp, int relaxSize, int maxRebootDistance, int effectiveMaxRefinements, int nodePriorityAggregateStrategy, int candidatePriorityAggregateStrategy, bool useApproxEquiv, bool approxThenExact, int maxPriority) {
++   // Upstream amongNurse passed relaxSize * the CLI -i value here.  The
++   // project frontend computes that value once, checks for overflow, and
++   // reports both values in its output so the artifact semantics are visible.
++   auto mdd = new MDDRelax(cp,relaxSize,maxRebootDistance, effectiveMaxRefinements, approxThenExact, maxPriority);
+    if (useApproxEquiv) {
+       mdd->getSpec().useApproximateEquivalence();
+    }
+@@ -100,9 +164,31 @@ void addMDDConstraint(CPSolver::Ptr cp, MDDRelax* mdd, int relaxSize, int maxReb
+    }
+ }
+ 
+-void buildModel(CPSolver::Ptr cp, int relaxSize, int mode, int maxRebootDistance, int maxSplitIter, int constraintSet, int horizonSize, int nodePriority, int nodePriorityAggregateStrategy, int candidatePriority, int candidatePriorityAggregateStrategy, bool useApproxEquiv, bool approxThenExact, int approxEquivMode, int equivalenceThreshold, int maxWorkConstraintPriority, int minWorkConstraintPriority, int weeklyWorkConstraintPriority, bool sameMDD)
++void buildModel(CPSolver::Ptr cp, const AmongNurseConfig& config)
+ {
+ 
++   const int relaxSize = config.width;
++   const int mode = config.modelMode;
++   const int maxRebootDistance = config.maxRebootDistance;
++   const int maxSplitIter = config.effectiveMaxRefinements();
++   const int constraintSet = config.constraintSet;
++   const int horizonSize = config.horizon;
++   const int nodePriority = config.nodePriority;
++   const int nodePriorityAggregateStrategy =
++      config.nodePriorityAggregateStrategy;
++   const int candidatePriority = config.candidatePriority;
++   const int candidatePriorityAggregateStrategy =
++      config.candidatePriorityAggregateStrategy;
++   const bool useApproxEquiv = config.useApproxEquiv;
++   const bool approxThenExact = config.approxThenExact;
++   const int approxEquivMode = config.approxEquivMode;
++   const int equivalenceThreshold = config.equivalenceThreshold;
++   const int maxWorkConstraintPriority = config.maxWorkConstraintPriority;
++   const int minWorkConstraintPriority = config.minWorkConstraintPriority;
++   const int weeklyWorkConstraintPriority =
++      config.weeklyWorkConstraintPriority;
++   const bool sameMDD = config.sameMDD;
++
+    /***
+     * Nurse scheduling problem from [Hoda et al. CP 2010] [Van Hoeve et al. Constraints 2009].
+     * Determine the work schedule for a single nurse over time horizon {1..H}.
+@@ -143,7 +229,8 @@ void buildModel(CPSolver::Ptr cp, int relaxSize, int mode, int maxRebootDistance
+    int L3 = 4;
+    int U3 = 5;
+    int N3 = 7;
+-   auto start = RuntimeMonitor::cputime();
++   const auto start = std::chrono::steady_clock::now();
++   ScopedCoutSilencer coutSilencer(!config.verbose);
+ 
+    MDDRelax* mdd = nullptr;
+ 
+@@ -486,140 +573,132 @@ void buildModel(CPSolver::Ptr cp, int relaxSize, int mode, int maxRebootDistance
+       } else return Branches({});
+    });
+ 
+-   int cnt = 0;
+-   RuntimeMonitor::HRClock firstSolTime;
+-
+-   SearchStatistics stat;
+-   int firstSolNumFail = 0;
++   std::ofstream scheduleOutput;
++   if (!config.schedulePath.empty()) {
++      scheduleOutput.open(config.schedulePath, std::ios::out | std::ios::trunc);
++      if (!scheduleOutput) {
++         throw std::runtime_error(
++            "cannot open schedule output: " + config.schedulePath);
++      }
++   }
+ 
+-   search.onSolution([&cnt,&firstSolTime,&firstSolNumFail,&stat]() {
+-      ++cnt;
+-      if (cnt == 1) {
+-         firstSolTime = RuntimeMonitor::cputime();
+-         firstSolNumFail = stat.numberOfFailures();
++   std::uint64_t solutionCount = 0;
++   std::vector<int> firstSchedule;
++   search.onSolution([&]() {
++      ++solutionCount;
++      const bool captureFirst =
++         config.runMode == AmongNurseRunMode::One && firstSchedule.empty();
++      if (captureFirst || scheduleOutput.is_open()) {
++         const std::vector<int> schedule = scheduleValues(vars);
++         if (captureFirst) firstSchedule = schedule;
++         if (scheduleOutput.is_open()) {
++            writeSchedule(scheduleOutput, schedule);
++            scheduleOutput << '\n';
++         }
+       }
+    });
+ 
+-
+-   stat = search.solve([&stat](const SearchStatistics& stats) {
+-      stat = stats;
+-      //return stats.numberOfNodes() > 1;
+-      return stats.numberOfSolutions() > INT_MAX;
+-      //return stats.numberOfSolutions() > 0;
+-   }); 
+-   cout << stat << endl;
+-  
+-   auto end = RuntimeMonitor::cputime();
+-   extern int iterMDD;
+-   extern int nbCSDown,hitCSDown,nbCSUp,hitCSUp;
+-   extern int splitCS,pruneCS,potEXEC;
+-   extern int nbCONSCall,nbCONSFail;
+-   extern int nbAECall,nbAEFail;
+-   extern int timeDoingUp, timeDoingDown, timeDoingSplit, timeDoingUpProcess, timeDoingUpFilter;
+-  
+-   std::cout << "Time : " << RuntimeMonitor::milli(start,end) << '\n';
+-   std::cout << "I/C  : " << (double)iterMDD/stat.numberOfNodes() << '\n';
+-   std::cout << "#CS (Down) : " << nbCSDown << '\n';
+-   std::cout << "#CS (Up) : " << nbCSUp << '\n';
+-   if (mdd) std::cout << "#L   : " << mdd->nbLayers() << '\n';
+-   std::cout << "SPLIT:" << splitCS << " \tpruneCS:" << pruneCS << " \tpotEXEC:" << potEXEC << '\n';
+-   std::cout << "CONS:" << nbCONSCall << " \tFAIL:" << nbCONSFail << '\n';
+-   std::cout << "NBAE:" << nbAECall << " \tAEFAIL:" << nbAEFail << '\n';
+-   std::cout << "HIT (DOWN): " << (double)hitCSDown /nbCSDown << '\n';
+-   std::cout << "HIT (UP)  : " << (double)hitCSUp /nbCSUp << '\n';
+-
+-   std::cout << "Time Doing Down: " << timeDoingDown << "\n";
+-   std::cout << "Time Doing Up: " << timeDoingUp << "\n";
+-   std::cout << "      Process: " << timeDoingUpProcess << "\n";
+-   std::cout << "       Filter: " << timeDoingUpFilter << "\n";
+-   std::cout << "Time Doing Split: " << timeDoingSplit << "\n";
+-
+-   std::cout << "{ \"JSON\" :\n {";
+-   std::cout << "\n\t\"amongNurse\" :" << "{\n";
+-   std::cout << "\t\t\"m\" : " << mode << ",\n";
+-   std::cout << "\t\t\"w\" : " << relaxSize << ",\n";
+-   std::cout << "\t\t\"r\" : " << maxRebootDistance << ",\n";
+-   std::cout << "\t\t\"i\" : " << maxSplitIter << ",\n";
+-   std::cout << "\t\t\"c\" : " << constraintSet << ",\n";
+-   std::cout << "\t\t\"h\" : " << horizonSize << ",\n";
+-   std::cout << "\t\t\"n\" : " << nodePriority << ",\n";
+-   std::cout << "\t\t\"na\" : " << nodePriorityAggregateStrategy << ",\n";
+-   std::cout << "\t\t\"d\" : " << candidatePriority << ",\n";
+-   std::cout << "\t\t\"ca\" : " << candidatePriorityAggregateStrategy << ",\n";
+-   std::cout << "\t\t\"a\" : " << useApproxEquiv << ",\n";
+-   std::cout << "\t\t\"e\" : " << approxThenExact << ",\n";
+-   std::cout << "\t\t\"p\" : " << approxEquivMode << ",\n";
+-   std::cout << "\t\t\"t\" : " << equivalenceThreshold << ",\n";
+-   std::cout << "\t\t\"maxP\" : " << maxWorkConstraintPriority << ",\n";
+-   std::cout << "\t\t\"minP\" : " << minWorkConstraintPriority << ",\n";
+-   std::cout << "\t\t\"wP\" : " << weeklyWorkConstraintPriority << ",\n";
+-   std::cout << "\t\t\"j\" : " << sameMDD << ",\n";
+-   std::cout << "\t\t\"nodes\" : " << stat.numberOfNodes() << ",\n";
+-   std::cout << "\t\t\"fails\" : " << stat.numberOfFailures() << ",\n";
+-   std::cout << "\t\t\"iter\" : " << iterMDD << ",\n";
+-   std::cout << "\t\t\"nbCSDown\" : " << nbCSDown << ",\n";
+-   if (mdd) std::cout << "\t\t\"layers\" : " << mdd->nbLayers() << ",\n";
+-   std::cout << "\t\t\"splitCS\" : " << splitCS << ",\n";
+-   std::cout << "\t\t\"pruneCS\" : " << pruneCS << ",\n";
+-   std::cout << "\t\t\"pot\" : " << potEXEC << ",\n";  
+-   std::cout << "\t\t\"time\" : " << RuntimeMonitor::milli(start,end) << ",\n";
+-   std::cout << "\t\t\"timeToFirstSol\" : " << RuntimeMonitor::milli(start,firstSolTime) << ",\n";
+-   std::cout << "\t\t\"failsForFirstSol\" : " << firstSolNumFail << ",\n";
+-   std::cout << "\t\t\"solns\" : " << stat.numberOfSolutions() << "\n";
+-   std::cout << "\t}\n";  
+-   std::cout << "}\n}\n";
++   SearchStatistics stat;
++   stat = search.solve([&](const SearchStatistics& stats) {
++      return config.runMode == AmongNurseRunMode::One &&
++             stats.numberOfSolutions() > 0;
++   });
++   if (scheduleOutput.is_open()) scheduleOutput.close();
++
++   const auto end = std::chrono::steady_clock::now();
++   const double elapsedMs =
++      std::chrono::duration<double, std::milli>(end - start).count();
++   coutSilencer.restore();
++
++   std::cout << std::fixed << std::setprecision(3);
++   std::cout << "\"time_ms\" : " << elapsedMs << '\n';
++   std::cout << "\"time_kind\" : wall\n";
++   std::cout << "\"solns\" : " << solutionCount << '\n';
++   std::cout << "\"schedule\" : ";
++   if (config.runMode == AmongNurseRunMode::One && !firstSchedule.empty()) {
++      writeSchedule(std::cout, firstSchedule);
++   } else {
++      std::cout << "null";
++   }
++   std::cout << '\n';
++   std::cout << "\"nvars\" : null\n";
++   std::cout << "\"nclauses\" : null\n";
++   std::cout << "\"enumeration_complete\" : "
++             << (config.runMode == AmongNurseRunMode::All && stat.getCompleted()
++                    ? "true" : "false")
++             << '\n';
++   std::cout << "\"haddock_profile\" : " << config.profileId << '\n';
++   std::cout << "\"haddock_source\" : minicpp_v1.1_58e42e4c060b\n";
++   std::cout << "\"haddock_model_mode\" : " << mode << '\n';
++   std::cout << "\"haddock_width\" : " << relaxSize << '\n';
++   std::cout << "\"haddock_reboot_distance\" : "
++             << maxRebootDistance << '\n';
++   std::cout << "\"haddock_refinement_factor\" : "
++             << config.refinementFactor << '\n';
++   if (mode == 0) {
++      std::cout << "\"haddock_effective_max_refinements\" : null\n";
++   } else {
++      std::cout << "\"haddock_effective_max_refinements\" : "
++                << maxSplitIter << '\n';
++   }
++   std::cout << "\"haddock_node_priority\" : " << nodePriority << '\n';
++   std::cout << "\"haddock_node_priority_aggregate\" : "
++             << nodePriorityAggregateStrategy << '\n';
++   std::cout << "\"haddock_candidate_priority\" : "
++             << candidatePriority << '\n';
++   std::cout << "\"haddock_candidate_priority_aggregate\" : "
++             << candidatePriorityAggregateStrategy << '\n';
++   std::cout << "\"haddock_use_approx_equiv\" : "
++             << (useApproxEquiv ? 1 : 0) << '\n';
++   std::cout << "\"haddock_approx_then_exact\" : "
++             << (approxThenExact ? 1 : 0) << '\n';
++   std::cout << "\"haddock_approx_equiv_mode\" : "
++             << approxEquivMode << '\n';
++   std::cout << "\"haddock_equivalence_threshold\" : "
++             << equivalenceThreshold << '\n';
++   std::cout << "\"haddock_max_work_priority\" : "
++             << maxWorkConstraintPriority << '\n';
++   std::cout << "\"haddock_min_work_priority\" : "
++             << minWorkConstraintPriority << '\n';
++   std::cout << "\"haddock_weekly_work_priority\" : "
++             << weeklyWorkConstraintPriority << '\n';
++   std::cout << "\"haddock_same_mdd\" : " << (sameMDD ? 1 : 0) << '\n';
+ }
+ 
+ int main(int argc,char* argv[])
+ {
+-   int width = (argc >= 2 && strncmp(argv[1],"-w",2)==0) ? atoi(argv[1]+2) : 1;
+-   int mode  = (argc >= 3 && strncmp(argv[2],"-m",2)==0) ? atoi(argv[2]+2) : 1;
+-   int maxRebootDistance = (argc >= 4 && strncmp(argv[3],"-r",2)==0) ? atoi(argv[3]+2) : INT_MAX;
+-   int maxSplitIter = (argc >= 5 && strncmp(argv[4],"-i",2)==0) ? atoi(argv[4]+2) : INT_MAX;
+-   int constraintSet = (argc >= 6 && strncmp(argv[5],"-c",2)==0) ? atoi(argv[5]+2) : 1;
+-   int horizonSize = (argc >= 7 && strncmp(argv[6],"-h",2)==0) ? atoi(argv[6]+2) : 40;
+-   int nodePriority = (argc >= 8 && strncmp(argv[7],"-n",2)==0) ? atoi(argv[7]+2) : 0;
+-   int nodePriorityAggregateStrategy = (argc >= 9 && strncmp(argv[8],"-na",3)==0) ? atoi(argv[8]+3) : 1;
+-   int candidatePriority = (argc >= 10 && strncmp(argv[9],"-d",2)==0) ? atoi(argv[9]+2) : 0;
+-   int candidatePriorityAggregateStrategy = (argc >= 11 && strncmp(argv[10],"-ca",3)==0) ? atoi(argv[10]+3) : 1;
+-   bool useApproxEquiv = (argc >= 12 && strncmp(argv[11],"-a",2)==0) ? atoi(argv[11]+2) : true;
+-   bool approxThenExact = (argc >= 13 && strncmp(argv[12],"-e",2)==0) ? atoi(argv[12]+2) : true;
+-   int approxEquivMode = (argc >= 14 && strncmp(argv[13],"-p",2)==0) ? atoi(argv[13]+2) : 0;
+-   int equivalenceThreshold = (argc >= 15 && strncmp(argv[14],"-t",2)==0) ? atoi(argv[14]+2) : 3;
+-   int maxWorkConstraintPriority = (argc >= 16 && strncmp(argv[15],"-maxP",5)==0) ? atoi(argv[15]+5) : 0;
+-   int minWorkConstraintPriority = (argc >= 17 && strncmp(argv[16],"-minP",5)==0) ? atoi(argv[16]+5) : 0;
+-   int weeklyWorkConstraintPriority = (argc >= 18 && strncmp(argv[17],"-wP",3)==0) ? atoi(argv[17]+3) : 0;
+-   bool sameMDD = (argc >= 19 && strncmp(argv[18],"-j",2)==0) ? atoi(argv[18]+2) : true;
+-
+-   // mode: 0 (Cumulative sums),  1 (Among MDD), 2 (Sequence MDD)
+-   // mode: 3 (Cumulative Sums with isMember constraint)
+-   
+-   std::cout << "width = " << width << std::endl;
+-   std::cout << "mode = " << mode << std::endl;
+-   std::cout << "maxRebootDistance = " << maxRebootDistance << std::endl;
+-   std::cout << "maxSplitIter = " << maxSplitIter << std::endl;
+-   std::cout << "constraintSet = " << constraintSet << std::endl;
+-   std::cout << "horizonSize = " << horizonSize << std::endl;
+-   std::cout << "nodePriority = " << nodePriority << std::endl;
+-   std::cout << "nodePriorityAggregateStrategy = " << nodePriorityAggregateStrategy << std::endl;
+-   std::cout << "candidatePriority = " << candidatePriority << std::endl;
+-   std::cout << "candidatePriorityAggregateStrategy = " << candidatePriorityAggregateStrategy << std::endl;
+-   std::cout << "useApproxEquiv = " << useApproxEquiv << std::endl;
+-   std::cout << "approxThenExact = " << approxThenExact << std::endl;
+-   std::cout << "approxEquivMode = " << approxEquivMode << std::endl;
+-   std::cout << "equivalenceThreshold = " << equivalenceThreshold << std::endl;
+-   std::cout << "maxWorkConstraintPriority = " << maxWorkConstraintPriority << std::endl;
+-   std::cout << "minWorkConstraintPriority = " << minWorkConstraintPriority << std::endl;
+-   std::cout << "weeklyWorkConstraintPriority = " << weeklyWorkConstraintPriority << std::endl;
+-   std::cout << "sameMDD = " << sameMDD << std::endl;
+-   
+    try {
++      if (argc >= 2 && std::string(argv[1]) == "--help") {
++         std::cout
++            << "Usage:\n"
++            << "  amongNurse --profile ID --class-id C --horizon H "
++               "--run-mode one|all [--save-schedules FILE] [--verbose]\n"
++            << "  amongNurse --list-profiles\n"
++            << "  amongNurse --version\n\n"
++            << "The original fixed-order concatenated flags remain supported "
++               "for backward compatibility.\n";
++         return 0;
++      }
++      if (argc >= 2 && std::string(argv[1]) == "--list-profiles") {
++         for (const auto& id : amongNurseProfileIds()) std::cout << id << '\n';
++         return 0;
++      }
++      if (argc >= 2 && std::string(argv[1]) == "--version") {
++         std::cout << "amongNurse SequenceConstraint frontend 1\n"
++                   << "MiniCPP upstream v1.1 "
++                   << "58e42e4c060b004f03150a66011e3aefd193255f\n";
++         return 0;
++      }
++
++      const AmongNurseConfig config = parseAmongNurseArgs(argc, argv);
+       CPSolver::Ptr cp  = Factory::makeSolver();
+-      buildModel(cp, width, mode, maxRebootDistance, maxSplitIter, constraintSet, horizonSize, nodePriority, nodePriorityAggregateStrategy, candidatePriority, candidatePriorityAggregateStrategy, useApproxEquiv, approxThenExact, approxEquivMode, equivalenceThreshold, maxWorkConstraintPriority, minWorkConstraintPriority, weeklyWorkConstraintPriority, sameMDD);
+-   } catch(Status s) {
+-      std::cout << "model infeasible during post" << std::endl;
++      buildModel(cp, config);
++   } catch(Status) {
++      std::cerr << "amongNurse: model infeasible during posting\n";
++      return 1;
+    } catch (std::exception& e) {
+-      std::cerr << "Unable to find the file" << std::endl;
++      std::cerr << "amongNurse: " << e.what() << '\n';
++      return 2;
+    }
+ 
+    return 0;   
+diff --git a/examples/mdd/sequenceNurse.cpp b/examples/mdd/sequenceNurse.cpp
+index dd25e28908d88f9fee7215dad04e571890905a4e..d49b583587f30e07d443026423598fb82aed1c5a 100644
+--- a/examples/mdd/sequenceNurse.cpp
++++ b/examples/mdd/sequenceNurse.cpp
+@@ -13,19 +13,23 @@
+  * Copyright (c)  2018. by Laurent Michel, Pierre Schaus, Pascal Van Hentenryck
+  */
+ 
+-#include <string>
+-#include <sstream>
+-#include <algorithm>
+-#include <iterator>
+-#include <regex>
+-#include <fstream>      // std::ifstream
++/*
++ * SequenceConstraint project modifications begin from the clean upstream v1.1
++ * snapshot 58e42e4c060b004f03150a66011e3aefd193255f.  See ../../UPSTREAM.md
++ * and sequenceNurseProfiles.hpp.  Git commit cf02712 preserves the unmodified
++ * upstream version for an exact diff.
++ */
++
++#include <chrono>
++#include <cstdint>
++#include <fstream>
+ #include <iomanip>
+ #include <iostream>
+ #include <set>
+-#include <tuple>
+-#include <limits>
+-#include <iterator>
+-#include <climits>
++#include <stdexcept>
++#include <streambuf>
++#include <string>
++#include <vector>
+ 
+ #include "solver.hpp"
+ #include "trailable.hpp"
+@@ -33,213 +37,401 @@
+ #include "constraint.hpp"
+ #include "search.hpp"
+ #include "mdd.hpp"
+-#include "RuntimeMonitor.hpp"
+ #include "mddrelax.hpp"
+ #include "mddConstraints.hpp"
+-
+ #include "matrix.hpp"
++#include "sequenceNurseProfiles.hpp"
+ 
+ using namespace Factory;
+ using namespace std;
+ 
+-Veci all(CPSolver::Ptr cp,const set<int>& over, std::function<var<int>::Ptr(int)> clo)
++namespace {
++
++class NullStreamBuffer : public std::streambuf {
++protected:
++   int overflow(int value) override { return traits_type::not_eof(value); }
++};
++
++class ScopedCoutSilencer {
++   NullStreamBuffer sink;
++   std::streambuf* original = nullptr;
++
++public:
++   explicit ScopedCoutSilencer(bool silence)
++   {
++      if (silence) original = std::cout.rdbuf(&sink);
++   }
++
++   void restore()
++   {
++      if (original != nullptr) {
++         std::cout.rdbuf(original);
++         original = nullptr;
++      }
++   }
++
++   ~ScopedCoutSilencer() { restore(); }
++};
++
++struct SequenceSpec {
++   int length;
++   int lower;
++   int upper;
++   std::set<int> values;
++};
++
++const std::vector<SequenceSpec>& sequenceSpecs()
+ {
+-   auto res = Factory::intVarArray(cp, (int) over.size());
+-   int i = 0;
+-   for(auto e : over){
+-      res[i++] = clo(e);
++   // 0=Off, 1=Day, 2=Evening, 3=Night.
++   static const std::vector<SequenceSpec> specs = {
++      {14, 4, 14, {0}},
++      {28, 20, 28, {1, 2, 3}},
++      {14, 1, 4, {3}},
++      {14, 4, 8, {2}},
++      {2, 0, 1, {3}},
++      {7, 2, 4, {2, 3}},
++      {7, 0, 6, {1, 2, 3}}
++   };
++   return specs;
++}
++
++std::vector<std::vector<int>> scheduleValues(const Veci& variables,
++                                             int nurses, int horizon)
++{
++   std::vector<std::vector<int>> result;
++   result.reserve(nurses);
++   for (int nurse = 0; nurse < nurses; ++nurse) {
++      std::vector<int> row;
++      row.reserve(horizon);
++      for (int day = 0; day < horizon; ++day) {
++         row.push_back(variables[nurse * horizon + day]->min());
++      }
++      result.push_back(std::move(row));
+    }
+-   return res;
++   return result;
+ }
+ 
+-std::string tab(int d) {
+-   std::string s = "";
+-   while (d--!=0)
+-      s = s + "  ";
+-   return s;
++void writeSchedule(std::ostream& output,
++                   const std::vector<std::vector<int>>& schedule)
++{
++   output << '[';
++   for (std::size_t nurse = 0; nurse < schedule.size(); ++nurse) {
++      if (nurse != 0) output << ',';
++      output << '[';
++      for (std::size_t day = 0; day < schedule[nurse].size(); ++day) {
++         if (day != 0) output << ',';
++         output << schedule[nurse][day];
++      }
++      output << ']';
++   }
++   output << ']';
+ }
+ 
++} // namespace
+ 
+-void addCumulSeq(CPSolver::Ptr cp, const Veci& vars, int N, int L, int U, const std::set<int> S) {
+-
+-  int H = vars.size();
+-  
+-  auto cumul = Factory::intVarArray(cp, H+1, 0, H); 
+-  cp->post(cumul[0] == 0);
+-    
+-  auto boolVar = Factory::boolVarArray(cp, H);
+-  for (int i=0; i<H; i++) {
+-    cp->post(isMember(boolVar[i], vars[i], S));
+-  }
+-    
+-  for (int i=0; i<H; i++) {
+-    cp->post(equal(cumul[i+1], cumul[i], boolVar[i]));
+-  }
+-    
+-  for (int i=0; i<H-N+1; i++) {
+-    cp->post(cumul[i+N] <= cumul[i] + U);
+-    cp->post(cumul[i+N] >= cumul[i] + L);
+-  }
+-  
++template <class Vec>
++Vec all(CPSolver::Ptr cp, const set<int>& over, const Vec& variables)
++{
++   Vec result(over.size(), variables.get_allocator());
++   int index = 0;
++   for (auto position : over) result[index++] = variables[position];
++   return result;
+ }
+ 
++template <class Vec>
++void addCumulativeSequence(CPSolver::Ptr cp, const Vec& variables,
++                           const SequenceSpec& spec)
++{
++   const int horizon = static_cast<int>(variables.size());
++   auto cumulative = Factory::intVarArray(cp, horizon + 1, 0, horizon);
++   cp->post(cumulative[0] == 0);
+ 
++   auto indicators = Factory::boolVarArray(cp, horizon);
++   for (int day = 0; day < horizon; ++day) {
++      cp->post(isMember(indicators[day], variables[day], spec.values));
++   }
++   for (int day = 0; day < horizon; ++day) {
++      cp->post(equal(cumulative[day + 1], cumulative[day], indicators[day]));
++   }
++
++   for (int start = 0; start <= horizon - spec.length; ++start) {
++      cp->post(cumulative[start + spec.length] <=
++               cumulative[start] + spec.upper);
++      cp->post(cumulative[start + spec.length] >=
++               cumulative[start] + spec.lower);
++   }
++}
+ 
+-void buildModel(CPSolver::Ptr cp, int relaxSize, int mode)
++MDDRelax* newSequenceMDD(CPSolver::Ptr cp,
++                         const SequenceNurseConfig& config)
+ {
++   auto mdd = new MDDRelax(
++      cp, config.width, config.maxRebootDistance,
++      config.effectiveMaxRefinements(), config.approxThenExact, 0);
++   if (config.useApproxEquiv) {
++      mdd->getSpec().useApproximateEquivalence();
++   }
++   mdd->getSpec().setNodePriorityAggregateStrategy(
++      config.nodePriorityAggregateStrategy);
++   mdd->getSpec().setCandidatePriorityAggregateStrategy(
++      config.candidatePriorityAggregateStrategy);
++   return mdd;
++}
+ 
+-  /***
+-   * Nurse scheduling problem from [Bergman, Cire, van Hoeve, JAIR 2014].
+-   * Determine the work schedule for a single nurse over time horizon {1..H}.
+-   *
+-   * Variable x[i] represents the assignment for day i, with domain {D, E, N, O}
+-   * (Day, Evening, Night, Off).
+-   *
+-   * Constraints:
+-   *  - at least 4 off-days every 14 days:                 Sequence(X, 14, 4, 14, {O})
+-   *  - at least 20 work shifts every 28 days:             Sequence(X, 28, 20, 28, {D, E, N})
+-   *  - between 1 and 4 night shifts every 14 days:        Sequence(X, 14, 1, 4, {N})
+-   *  - between 4 and 8 evening shifts every 14 days:      Sequence(X, 14, 4, 8, {E})
+-   *  - night shifts cannot appear on consecutive days:    Sequence(X, 2, 0, 1, {N})
+-   *  - between 2 and 4 evening/night shifts every 7 days: Sequence(X, 7, 2, 4, {E, N})
+-   *  - at most 6 work shifts every 7 days:                Sequence(X, 7, 0, 6, {D, E, N})
+-   *
+-   * The planning horizon H ranges from 40 to 100 days.
+-   ***/
+-  
+-  int H = 40; // time horizon (number of days)
+-
+-  // vars[i] is shift on day i
+-  // mapping: 0 = Off, 1 = Day, 2 = Evening, 3 = Night
+-  auto vars = Factory::intVarArray(cp, H, 0, 3);
+-  auto mdd = new MDDRelax(cp,relaxSize);
+-
+-  int Q1=14, L1= 4, U1=14; std::set<int> S1 = {0};
+-  int Q2=28, L2=20, U2=28; std::set<int> S2 = {1,2,3};
+-  int Q3=14, L3= 1, U3= 4; std::set<int> S3 = {3};
+-  int Q4=14, L4= 4, U4= 8; std::set<int> S4 = {2};
+-  int Q5= 2, L5= 0, U5= 1; std::set<int> S5 = {3};
+-  int Q6= 7, L6= 2, U6= 4; std::set<int> S6 = {2,3};
+-  int Q7= 7, L7= 0, U7= 6; std::set<int> S7 = {1,2,3};
+-  
+-  if (mode == 0 ) {
+-    cout << "Cumulative Sums encoding" << endl;
+-    addCumulSeq(cp, vars, Q1, L1, U1, S1);
+-    addCumulSeq(cp, vars, Q2, L2, U2, S2);
+-    addCumulSeq(cp, vars, Q3, L3, U3, S3);
+-    addCumulSeq(cp, vars, Q4, L4, U4, S4);
+-    addCumulSeq(cp, vars, Q5, L5, U5, S5);
+-    addCumulSeq(cp, vars, Q6, L6, U6, S6);
+-    addCumulSeq(cp, vars, Q7, L7, U7, S7);
+-  }
+-  else if (mode == 1) {
+-    cout << "seqMDD encoding" << endl;
+-    mdd->post(seqMDD(mdd, vars, Q1, L1, U1, S1));
+-    mdd->post(seqMDD(mdd, vars, Q2, L2, U2, S2));
+-    mdd->post(seqMDD(mdd, vars, Q3, L3, U3, S3));
+-    mdd->post(seqMDD(mdd, vars, Q4, L4, U4, S4));
+-    mdd->post(seqMDD(mdd, vars, Q5, L5, U5, S5));
+-    mdd->post(seqMDD(mdd, vars, Q6, L6, U6, S6));
+-    mdd->post(seqMDD(mdd, vars, Q7, L7, U7, S7));
+-    cp->post(mdd);
+-  }
+-  else if (mode == 2) {
+-    cout << "seqMDD2 encoding" << endl;
+-    mdd->post(seqMDD2(mdd, vars, Q1, L1, U1, S1));
+-    mdd->post(seqMDD2(mdd, vars, Q2, L2, U2, S2));
+-    mdd->post(seqMDD2(mdd, vars, Q3, L3, U3, S3));
+-    mdd->post(seqMDD2(mdd, vars, Q4, L4, U4, S4));
+-    mdd->post(seqMDD2(mdd, vars, Q5, L5, U5, S5));
+-    mdd->post(seqMDD2(mdd, vars, Q6, L6, U6, S6));
+-    mdd->post(seqMDD2(mdd, vars, Q7, L7, U7, S7));
+-    cp->post(mdd);
+-  }
+-  else if (mode == 3) {
+-    cout << "seqMDD3 encoding" << endl;
+-    mdd->post(seqMDD3(mdd, vars, Q1, L1, U1, S1));
+-    mdd->post(seqMDD3(mdd, vars, Q2, L2, U2, S2));
+-    mdd->post(seqMDD3(mdd, vars, Q3, L3, U3, S3));
+-    mdd->post(seqMDD3(mdd, vars, Q4, L4, U4, S4));
+-    mdd->post(seqMDD3(mdd, vars, Q5, L5, U5, S5));
+-    mdd->post(seqMDD3(mdd, vars, Q6, L6, U6, S6));
+-    mdd->post(seqMDD3(mdd, vars, Q7, L7, U7, S7));
+-    cp->post(mdd);
+-  }
+-  
+-  DFSearch search(cp,[=]() {                        
+-      unsigned i;
+-      // This is a lexicographic ordering search (skup bound variables)
+-      // ======================================================================
+-      for(i=0u;i< vars.size();i++)
+-         if (vars[i]->size() > 1)
+-            break;
+-      auto x = (i < vars.size()) ? vars[i] : nullptr;
+-
+-      // This block below computes the "depth" based on the number of bound variables.
+-      // ======================================================================
+-      // int depth = 0;
+-      // for(auto i=0u;i < vars.size();i++) 
+-      // 	depth += vars[i]->size() == 1;
+-      
+-      // This is a first fail search
+-      // ======================================================================
+-      // auto x = selectMin(vars,
+-      // 			 [](const auto& x) { return x->size() > 1;},
+-      // 			 [](const auto& x) { return x->size();});
+-     
+-      if (x) {
+-	int c = x->min();	
+-	return  [=] {
+-                   //cout << tab(depth) << "?x(" << i << ") == " << c << " " <<  x << endl;
+-		  cp->post(x == c);
+-		  //cout << tab(depth) << "!x(" << i << ") == " << c << " " <<  x << endl;
+-		}
+-	  | [=] {
+-               //cout << tab(depth) << "?x(" << i << ") != " << c << " " <<  x << endl;
+-	      cp->post(x != c);
+-	      //cout << tab(depth) << "!x(" << i << ") != " << c << " " <<  x << endl;
+-	    };
+-      } else return Branches({});
+-    });
+-  
+-  search.onSolution([&vars]() {                       
+-                       std::cout << "Assignment " << vars << "" << std::endl;
+-                    });
+-
+-  auto start = RuntimeMonitor::cputime();
+-
+-  auto stat = search.solve([](const SearchStatistics& stats) {
+-      //      return stats.numberOfSolutions() > INT_MAX;
+-      return stats.numberOfSolutions() > 0;
+-    }); 
+-  cout << stat << endl;
+-
+-  auto end = RuntimeMonitor::cputime();
+-  extern int iterMDD;
+-  extern int nbCSDown;
+-  std::cout << "Time : " << RuntimeMonitor::milli(start,end) << '\n';
+-  std::cout << "I/C  : " << (double)iterMDD/stat.numberOfNodes() << '\n';
+-  std::cout << "#CS  : " << nbCSDown << '\n';
+-  std::cout << "#L   : " << mdd->nbLayers() << '\n'; 
++void addAmongSequence(CPSolver::Ptr cp, MDDRelax* sharedMDD,
++                      const Veci& variables, const SequenceSpec& spec,
++                      const SequenceNurseConfig& config)
++{
++   const int horizon = static_cast<int>(variables.size());
++   for (int start = 0; start <= horizon - spec.length; ++start) {
++      std::set<int> positions;
++      for (int day = start; day < start + spec.length; ++day) {
++         positions.insert(day);
++      }
++      auto window = all(cp, positions, variables);
++      MDDRelax* target = sharedMDD;
++      if (!config.sameMDD) target = newSequenceMDD(cp, config);
++
++      MDDOpts opts = {
++         .nodeP = config.nodePriority,
++         .candP = config.candidatePriority,
++         .cstrP = 0,
++         .appxEQMode = config.approxEquivMode,
++         .eqThreshold = config.equivalenceThreshold
++      };
++      target->post(Factory::amongMDD2(
++         target, window, spec.lower, spec.upper, spec.values, opts));
++      if (!config.sameMDD) cp->post(target);
++   }
+ }
+ 
+-int main(int argc,char* argv[])
++void postNurseConstraints(CPSolver::Ptr cp, const Veci& variables,
++                          const SequenceNurseConfig& config)
+ {
+-   int width = (argc >= 2 && strncmp(argv[1],"-w",2)==0) ? atoi(argv[1]+2) : 1;
+-   int mode  = (argc >= 3 && strncmp(argv[2],"-m",2)==0) ? atoi(argv[2]+2) : 1;
++   if (config.modelMode == 0) {
++      for (const auto& spec : sequenceSpecs()) {
++         addCumulativeSequence(cp, variables, spec);
++      }
++      return;
++   }
+ 
+-   // mode: 0 (cumulative sums encoding), >=1 (MDD)
+-   
+-   std::cout << "width = " << width << std::endl;
+-   std::cout << "mode = " << mode << std::endl;
+-   try {
+-      CPSolver::Ptr cp  = Factory::makeSolver();
+-      buildModel(cp, width, mode);
+-   } catch(Status s) {
+-      std::cout << "model infeasible during post" << std::endl;
+-   } catch (std::exception& e) {
+-      std::cerr << "Unable to find the file" << std::endl;
++   MDDRelax* mdd = config.sameMDD ? newSequenceMDD(cp, config) : nullptr;
++   for (const auto& spec : sequenceSpecs()) {
++      addAmongSequence(cp, mdd, variables, spec, config);
++   }
++   if (mdd != nullptr) cp->post(mdd);
++}
++
++void buildModel(CPSolver::Ptr cp, const SequenceNurseConfig& config)
++{
++   auto variables = Factory::intVarArray(
++      cp, config.nurses * config.horizon, 0, 3);
++
++   const auto start = std::chrono::steady_clock::now();
++   ScopedCoutSilencer coutSilencer(!config.verbose);
++
++   // Nurses are independent copies of the published single-nurse problem.
++   // No demand or coverage constraints are introduced by -n/--nurses.
++   if (config.nurses == 1) {
++      postNurseConstraints(cp, variables, config);
++   }
++   for (int nurse = 0; nurse < config.nurses; ++nurse) {
++      if (config.nurses == 1) break;
++      std::set<int> positions;
++      for (int day = 0; day < config.horizon; ++day) {
++         positions.insert(nurse * config.horizon + day);
++      }
++      const auto nurseVariables = all(cp, positions, variables);
++      postNurseConstraints(cp, nurseVariables, config);
++   }
++   DFSearch search(cp, [cp, &variables]() {
++      var<int>::Ptr variable = nullptr;
++      for (const auto& candidate : variables) {
++         if (candidate->size() > 1) {
++            variable = candidate;
++            break;
++         }
++      }
++      if (!variable) return Branches({});
++      const int value = variable->min();
++      std::function<void(void)> left =
++         [=] { cp->post(variable == value); };
++      std::function<void(void)> right =
++         [=] { cp->post(variable != value); };
++      return Branches({left, right});
++   });
++
++   std::ofstream scheduleOutput;
++   if (!config.schedulePath.empty()) {
++      scheduleOutput.open(config.schedulePath, std::ios::out | std::ios::trunc);
++      if (!scheduleOutput) {
++         throw std::runtime_error(
++            "cannot open schedule output: " + config.schedulePath);
++      }
+    }
+ 
+-   return 0;   
++   std::uint64_t solutionCount = 0;
++   std::vector<std::vector<int>> firstSchedule;
++   search.onSolution([&]() {
++      ++solutionCount;
++      const bool captureFirst =
++         config.runMode == SequenceNurseRunMode::One && firstSchedule.empty();
++      if (captureFirst || scheduleOutput.is_open()) {
++         const auto solution = scheduleValues(
++            variables, config.nurses, config.horizon);
++         if (captureFirst) firstSchedule = solution;
++         if (scheduleOutput.is_open()) {
++            writeSchedule(scheduleOutput, solution);
++            scheduleOutput << '\n';
++         }
++      }
++   });
++
++   SearchStatistics statistics =
++      search.solve([&](const SearchStatistics& current) {
++         return config.runMode == SequenceNurseRunMode::One &&
++                current.numberOfSolutions() > 0;
++      });
++   if (scheduleOutput.is_open()) scheduleOutput.close();
++
++   const auto end = std::chrono::steady_clock::now();
++   const double elapsedMs =
++      std::chrono::duration<double, std::milli>(end - start).count();
++   coutSilencer.restore();
++
++   const int amongConstraintsPerNurse = 7 * config.horizon - 79;
++   std::cout << std::fixed << std::setprecision(3);
++   std::cout << "\"time_ms\" : " << elapsedMs << '\n';
++   std::cout << "\"time_kind\" : wall\n";
++   std::cout << "\"solns\" : " << solutionCount << '\n';
++   std::cout << "\"schedule\" : ";
++   if (config.runMode == SequenceNurseRunMode::One && !firstSchedule.empty()) {
++      writeSchedule(std::cout, firstSchedule);
++   } else {
++      std::cout << "null";
++   }
++   std::cout << '\n';
++   std::cout << "\"nvars\" : null\n";
++   std::cout << "\"nclauses\" : null\n";
++   std::cout << "\"enumeration_complete\" : "
++             << (config.runMode == SequenceNurseRunMode::All &&
++                 statistics.getCompleted() ? "true" : "false")
++             << '\n';
++   std::cout << "\"nurses\" : " << config.nurses << '\n';
++   std::cout << "\"horizon\" : " << config.horizon << '\n';
++   std::cout << "\"sequence_constraint_families\" : 7\n";
++   std::cout << "\"decomposed_among_constraints\" : ";
++   if (config.modelMode == 4) {
++      std::cout << amongConstraintsPerNurse * config.nurses << '\n';
++   } else {
++      std::cout << "null\n";
++   }
++   std::cout << "\"haddock_profile\" : " << config.profileId << '\n';
++   std::cout << "\"haddock_source\" : minicpp_v1.1_58e42e4c060b\n";
++   std::cout << "\"haddock_model_mode\" : " << config.modelMode << '\n';
++   std::cout << "\"haddock_width\" : " << config.width << '\n';
++   std::cout << "\"haddock_reboot_distance\" : "
++             << config.maxRebootDistance << '\n';
++   std::cout << "\"haddock_refinement_factor\" : "
++             << config.refinementFactor << '\n';
++   if (config.modelMode == 0) {
++      std::cout << "\"haddock_effective_max_refinements\" : null\n";
++   } else {
++      std::cout << "\"haddock_effective_max_refinements\" : "
++                << config.effectiveMaxRefinements() << '\n';
++   }
++   std::cout << "\"haddock_node_priority\" : "
++             << config.nodePriority << '\n';
++   std::cout << "\"haddock_node_priority_aggregate\" : "
++             << config.nodePriorityAggregateStrategy << '\n';
++   std::cout << "\"haddock_candidate_priority\" : "
++             << config.candidatePriority << '\n';
++   std::cout << "\"haddock_candidate_priority_aggregate\" : "
++             << config.candidatePriorityAggregateStrategy << '\n';
++   std::cout << "\"haddock_use_approx_equiv\" : "
++             << (config.useApproxEquiv ? 1 : 0) << '\n';
++   std::cout << "\"haddock_approx_then_exact\" : "
++             << (config.approxThenExact ? 1 : 0) << '\n';
++   std::cout << "\"haddock_approx_equiv_mode\" : "
++             << config.approxEquivMode << '\n';
++   std::cout << "\"haddock_equivalence_threshold\" : "
++             << config.equivalenceThreshold << '\n';
++   std::cout << "\"haddock_constraint_priority\" : 0\n";
++   std::cout << "\"haddock_same_mdd\" : "
++             << (config.sameMDD ? 1 : 0) << '\n';
++}
++
++#include "sequenceNurseN.hpp"
++#include "sequenceNurseNShiftOff.hpp"
++
++int main(int argc, char* argv[])
++{
++   try {
++      if (argc >= 2 && std::string(argv[1]) == "--help") {
++         std::cout
++            << "Usage:\n"
++            << "  sequenceNurse --profile ID -n NURSES -d DAYS "
++               "--run-mode one|all [--save-schedules FILE] [--verbose]\n"
++            << "  sequenceNurse --list-profiles\n"
++            << "  sequenceNurse --version\n"
++            << "  sequenceNurse --instance-stdin --profile ID [--verbose]\n"
++            << "  sequenceNurse --instance-protocol\n"
++            << "  sequenceNurse --shift-off-instance-stdin --profile ID [--verbose]\n"
++            << "  sequenceNurse --shift-off-instance-protocol\n"
++            << "  sequenceNurse --shift-off-profiles\n"
++            << "  sequenceNurse -wW -m0 -nN -dD [-so1]\n\n"
++            << "Named aliases: --nurses for -n; --days or --horizon for -d.\n"
++            << "Modes 1-3 (seqMDD variants) are intentionally disabled.\n";
++         return 0;
++      }
++      if (argc >= 2 && std::string(argv[1]) == "--list-profiles") {
++         for (const auto& id : sequenceNurseProfileIds()) {
++            std::cout << id << '\n';
++         }
++         return 0;
++      }
++      if (argc >= 2 && std::string(argv[1]) == "--version") {
++         std::cout << "sequenceNurse SequenceConstraint frontend 1\n"
++                   << "MiniCPP upstream v1.1 "
++                   << "58e42e4c060b004f03150a66011e3aefd193255f\n";
++         return 0;
++      }
++
++      if (argc >= 2 && std::string(argv[1]) == "--instance-protocol") {
++         std::cout << sequenceNurseNProtocol() << '\n';
++         return 0;
++      }
++      if (argc >= 2 && std::string(argv[1]) == "--instance-stdin") {
++         const auto config = parseSequenceNurseNArgs(argc, argv);
++         const auto instance = readSequenceNurseNInstance(std::cin);
++         solveSequenceNurseN(Factory::makeSolver(), instance, config);
++         return 0;
++      }
++
++      if (argc >= 2 && std::string(argv[1]) == "--shift-off-instance-protocol") {
++         std::cout << sequenceNurseNShiftOffProtocol() << '\n';
++         return 0;
++      }
++      if (argc >= 2 && std::string(argv[1]) == "--shift-off-profiles") {
++         for (const auto& id : sequenceNurseProfileIds()) std::cout << id << '\n';
++         return 0;
++      }
++      if (argc >= 2 && std::string(argv[1]) == "--shift-off-instance-stdin") {
++         const auto config = parseSequenceNurseNShiftOffArgs(argc, argv);
++         const auto instance = readSequenceNurseNShiftOffInstance(std::cin);
++         solveSequenceNurseNShiftOff(Factory::makeSolver(), instance, config);
++         return 0;
++      }
++
++      const SequenceNurseConfig config = parseSequenceNurseArgs(argc, argv);
++      CPSolver::Ptr cp = Factory::makeSolver();
++      buildModel(cp, config);
++   } catch (Status) {
++      std::cerr << "sequenceNurse: model infeasible during posting\n";
++      return 1;
++   } catch (std::exception& error) {
++      std::cerr << "sequenceNurse: " << error.what() << '\n';
++      return 2;
++   }
++   return 0;
+ }

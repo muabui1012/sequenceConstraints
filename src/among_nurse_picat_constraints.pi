@@ -1,0 +1,44 @@
+% Constraint predicates shared by the Picat CLI and its regression harness.
+% This file is included by callers after they import the cp module.
+
+among_nurse_bounds(1, UB, UBWin, LB, LBWin) =>
+    UB = 6, UBWin = 8, LB = 22, LBWin = 30.
+among_nurse_bounds(2, UB, UBWin, LB, LBWin) =>
+    UB = 6, UBWin = 9, LB = 20, LBWin = 30.
+among_nurse_bounds(3, UB, UBWin, LB, LBWin) =>
+    UB = 7, UBWin = 9, LB = 22, LBWin = 30.
+
+post_upper_windows(Vars, Window, Upper) =>
+    N = length(Vars),
+    foreach (Start in 1..N-Window+1)
+        sum(Vars[Start..Start+Window-1]) #=< Upper
+    end.
+
+post_lower_windows(Vars, Window, Lower) =>
+    N = length(Vars),
+    foreach (Start in 1..N-Window+1)
+        sum(Vars[Start..Start+Window-1]) #>= Lower
+    end.
+
+build_among_nurse(Horizon, Class, Vars, NumConstraints) =>
+    among_nurse_bounds(Class, UB, UBWin, LB, LBWin),
+    Vars = new_list(Horizon),
+    Vars :: 0..1,
+
+    % Calendar weeks are disjoint full blocks: days 1--7, 8--14, ... .
+    % A final incomplete week has no weekly bound.
+    Weeks = Horizon // 7,
+    foreach (Week in 0..Weeks-1)
+        Start = Week*7+1,
+        WeekVars = Vars[Start..Start+6],
+        4 #=< sum(WeekVars),
+        sum(WeekVars) #=< 5
+    end,
+
+    % Post every legal start explicitly, including the final window.
+    post_upper_windows(Vars, UBWin, UB),
+    post_lower_windows(Vars, LBWin, LB),
+
+    NumUpperWindows = max(0, Horizon-UBWin+1),
+    NumLowerWindows = max(0, Horizon-LBWin+1),
+    NumConstraints = 2*Weeks+NumUpperWindows+NumLowerWindows.

@@ -1,0 +1,163 @@
+{
+  "one_solution": {
+    "ladder": {
+      "label": "Ladder",
+      "color": "#23618A",
+      "marker": "o",
+      "linestyle": "-",
+      "legend_weight": "bold"
+    },
+    "ladder_shared_widths": {
+      "label": "Ladder-Cross",
+      "color": "#549665",
+      "marker": "*",
+      "linestyle": "-",
+      "legend_weight": "bold"
+    },
+    "ladder_noshare": {
+      "label": "Ladder-Separate",
+      "color": "#D870A5",
+      "marker": "p",
+      "linestyle": "--",
+      "legend_weight": "bold"
+    },
+    "pblib": {
+      "label": "DE-BDD",
+      "color": "#AD641F",
+      "marker": "s",
+      "linestyle": "--"
+    },
+    "de_seqcounter": {
+      "label": "DE-Seq", "color": "#9A812B", "marker": ">", "linestyle": "-."
+    },
+    "de_totalizer": {
+      "label": "DE-Tot", "color": "#6A7EA0", "marker": "<", "linestyle": ":"
+    },
+    "picat_sat": {
+      "label": "Picat",
+      "color": "#8C4D52",
+      "marker": "P",
+      "linestyle": "-."
+    },
+    "gurobi": {
+      "label": "Gurobi",
+      "color": "#6E7732",
+      "marker": "X",
+      "linestyle": ":"
+    },
+    "cplex_mip": {
+      "label": "CPLEX-MIP",
+      "color": "#A65E88",
+      "marker": "h",
+      "linestyle": "-"
+    },
+    "cplex_cp": {
+      "label": "CPLEX-CP",
+      "color": "#7463A6",
+      "marker": "v",
+      "linestyle": "--"
+    },
+    "classic": {
+      "label": "Classic",
+      "color": "#575F67",
+      "marker": "^",
+      "linestyle": "-."
+    },
+    "haddock": {
+      "label": "HADDOCK",
+      "color": "#247E74",
+      "marker": "D",
+      "linestyle": ":"
+    }
+  },
+  "all_solutions": {
+    "ladder_tab": {
+      "label": "Ladder (Tab)",
+      "color": "#23618A",
+      "marker": "o",
+      "linestyle": "-",
+      "legend_weight": "bold"
+    },
+    "ladder_bc": {
+      "label": "Ladder (BC)",
+      "color": "#23618A",
+      "marker": "s",
+      "linestyle": "--",
+      "legend_weight": "bold"
+    },
+    "ladder_shared_widths_tab": {
+      "label": "Ladder-Cross (Tab)",
+      "color": "#549665",
+      "marker": "*",
+      "linestyle": "-",
+      "legend_weight": "bold"
+    },
+    "ladder_shared_widths": {
+      "label": "Ladder-Cross (BC)",
+      "color": "#549665",
+      "marker": "s",
+      "linestyle": "--",
+      "legend_weight": "bold"
+    },
+    "pblib": {
+      "label": "DE-BDD (Tab)",
+      "color": "#AD641F",
+      "marker": "s",
+      "linestyle": "-"
+    },
+    "pblib_bc": {
+      "label": "DE-BDD (BC)",
+      "color": "#AD641F",
+      "marker": "D",
+      "linestyle": "--"
+    },
+    "de_seqcounter_tab": {
+      "label": "DE-Seq (Tab)", "color": "#9A812B", "marker": ">", "linestyle": "-"
+    },
+    "de_seqcounter_bc": {
+      "label": "DE-Seq (BC)", "color": "#9A812B", "marker": "<", "linestyle": "--"
+    },
+    "de_totalizer_tab": {
+      "label": "DE-Tot (Tab)", "color": "#6A7EA0", "marker": ">", "linestyle": "-"
+    },
+    "de_totalizer_bc": {
+      "label": "DE-Tot (BC)", "color": "#6A7EA0", "marker": "<", "linestyle": "--"
+    },
+    "picat_sat": {
+      "label": "Picat",
+      "color": "#8C4D52",
+      "marker": "P",
+      "linestyle": "-."
+    },
+    "gurobi": {
+      "label": "Gurobi",
+      "color": "#6E7732",
+      "marker": "X",
+      "linestyle": ":"
+    },
+    "cplex_mip": {
+      "label": "CPLEX-MIP",
+      "color": "#A65E88",
+      "marker": "h",
+      "linestyle": "-"
+    },
+    "cplex_cp": {
+      "label": "CPLEX-CP",
+      "color": "#7463A6",
+      "marker": "v",
+      "linestyle": "--"
+    },
+    "classic": {
+      "label": "Classic",
+      "color": "#575F67",
+      "marker": "^",
+      "linestyle": "-."
+    },
+    "haddock": {
+      "label": "HADDOCK",
+      "color": "#247E74",
+      "marker": "D",
+      "linestyle": ":"
+    }
+  }
+}

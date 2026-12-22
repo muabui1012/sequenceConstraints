@@ -1,0 +1,14 @@
+import sat.
+include "../src/among_nurse_picat_constraints.pi".
+
+main =>
+    % Each counterexample violates only the final legal window.
+    post_upper_windows([0,0,0,0,0,0], 3, 0),
+    if post_upper_windows([0,0,0,0,0,1], 3, 0) then
+        throw($accepted_upper_tail_violation)
+    end,
+    post_lower_windows([1,1,1,1,1,1], 3, 3),
+    if post_lower_windows([1,1,1,1,1,0], 3, 3) then
+        throw($accepted_lower_tail_violation)
+    end,
+    println("PASS: SAT upper and lower final windows").

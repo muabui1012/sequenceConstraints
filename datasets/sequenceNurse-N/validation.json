@@ -1,0 +1,13 @@
+{
+  "data_valid": true,
+  "demand_enabled": true,
+  "demand_percent": 15,
+  "feasibility": "not_checked",
+  "instances_checked": 64,
+  "paired_shift_off_instances": 64,
+  "schedules_checked": 0,
+  "schema": "sequence-nurse-n-shift-off-validation-v1",
+  "shift_off_enabled": true,
+  "source_dataset": "sequence_nurse_n_shift10_demand20_v1_seed20260916",
+  "source_files_unchanged": true
+}

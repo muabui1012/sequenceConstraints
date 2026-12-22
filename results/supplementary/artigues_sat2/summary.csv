@@ -1,0 +1,118 @@
+task,method,class_id,nurses,horizon,mode,all_backend,status,solutions,real_time_s,runlim_space_mib,n_vars,n_clauses,result_path
+sequenceNurse-1,artigues_sat2,,1,40,one,,complete,1,0.070073721,41.0,4956,22554,results/supplementary/artigues_sat2/logs/sequenceNurse-1/H40/result.json
+sequenceNurse-1,artigues_sat2,,1,60,one,,complete,1,0.088529502,41.2,10426,50600,results/supplementary/artigues_sat2/logs/sequenceNurse-1/H60/result.json
+sequenceNurse-1,artigues_sat2,,1,80,one,,complete,1,0.112531054,41.6,17653,88416,results/supplementary/artigues_sat2/logs/sequenceNurse-1/H80/result.json
+sequenceNurse-1,artigues_sat2,,1,84,one,,complete,1,0.113161562,41.5,18610,93500,results/supplementary/artigues_sat2/logs/sequenceNurse-1/H84/result.json
+sequenceNurse-1,artigues_sat2,,1,100,one,,complete,1,0.139596145,85.1,26760,136656,results/supplementary/artigues_sat2/logs/sequenceNurse-1/H100/result.json
+sequenceNurse-1,artigues_sat2,,1,112,one,,complete,1,0.160934253,85.0,32426,167080,results/supplementary/artigues_sat2/logs/sequenceNurse-1/H112/result.json
+sequenceNurse-1,artigues_sat2,,1,140,one,,complete,1,0.238740305,121.4,50050,261940,results/supplementary/artigues_sat2/logs/sequenceNurse-1/H140/result.json
+sequenceNurse-1,artigues_sat2,,1,168,one,,complete,1,0.306817612,134.4,71482,378080,results/supplementary/artigues_sat2/logs/sequenceNurse-1/H168/result.json
+sequenceNurse-N,artigues_sat2,,30,40,one,,complete,1,4.507882885,266.2,161160,699060,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N30_H40/result.json
+sequenceNurse-N,artigues_sat2,,30,60,one,,complete,1,7.862182025,510.6,331500,1551660,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N30_H60/result.json
+sequenceNurse-N,artigues_sat2,,30,80,one,,complete,1,13.130096477,850.1,554550,2697360,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N30_H80/result.json
+sequenceNurse-N,artigues_sat2,,30,84,one,,complete,1,37.440639983,893.4,584508,2852142,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N30_H84/result.json
+sequenceNurse-N,artigues_sat2,,30,100,one,,complete,1,56.037509332,1309.4,834000,4155780,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N30_H100/result.json
+sequenceNurse-N,artigues_sat2,,30,112,one,,complete,1,49.590923331,1541.0,1007724,5075256,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N30_H112/result.json
+sequenceNurse-N,artigues_sat2,,30,140,one,,complete,1,68.276410587,2228.4,1545180,7936740,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N30_H140/result.json
+sequenceNurse-N,artigues_sat2,,30,168,one,,complete,1,82.563577406,3301.0,2196876,11436654,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N30_H168/result.json
+sequenceNurse-N,artigues_sat2,,40,40,one,,complete,1,6.85161873,351.3,222720,947920,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N40_H40/result.json
+sequenceNurse-N,artigues_sat2,,40,60,one,,complete,1,11.546569131,705.2,453760,2092640,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N40_H60/result.json
+sequenceNurse-N,artigues_sat2,,40,80,one,,complete,1,43.49811419,1100.9,755080,3628160,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N40_H80/result.json
+sequenceNurse-N,artigues_sat2,,40,84,one,,complete,1,21.708352569,1245.3,795808,3836120,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N40_H84/result.json
+sequenceNurse-N,artigues_sat2,,40,100,one,,complete,1,60.826388109,1668.0,1131600,5580640,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N40_H100/result.json
+sequenceNurse-N,artigues_sat2,,40,112,one,,complete,1,255.834865533,1962.2,1365584,6811360,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N40_H112/result.json
+sequenceNurse-N,artigues_sat2,,40,140,one,,complete,1,91.787871305,3103.8,2087680,10637760,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N40_H140/result.json
+sequenceNurse-N,artigues_sat2,,40,168,one,,complete,1,237.639485257,4229.2,2962096,15315400,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N40_H168/result.json
+sequenceNurse-N,artigues_sat2,,50,40,one,,complete,1,8.101159591,435.7,283920,1195820,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N50_H40/result.json
+sequenceNurse-N,artigues_sat2,,50,60,one,,complete,1,15.006505809,849.0,575480,2632180,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N50_H60/result.json
+sequenceNurse-N,artigues_sat2,,50,80,one,,complete,1,46.976753046,1419.4,954890,4557040,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N50_H80/result.json
+sequenceNurse-N,artigues_sat2,,50,84,one,,complete,1,52.733548527,1503.5,1006352,4818082,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N50_H84/result.json
+sequenceNurse-N,artigues_sat2,,50,100,one,,complete,1,64.837821541,2021.1,1428300,7003100,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N50_H100/result.json
+sequenceNurse-N,artigues_sat2,,50,112,one,,complete,1,89.195000014,2612.4,1722436,8544776,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N50_H112/result.json
+sequenceNurse-N,artigues_sat2,,50,140,one,,complete,1,117.155497393,3768.5,2628920,13335420,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N50_H140/result.json
+sequenceNurse-N,artigues_sat2,,50,168,one,,complete,1,347.320626527,5590.1,3725804,19190114,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N50_H168/result.json
+sequenceNurse-N,artigues_sat2,,60,40,one,,complete,1,9.151425763,512.1,352440,1458600,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N60_H40/result.json
+sequenceNurse-N,artigues_sat2,,60,60,one,,complete,1,46.728607868,1007.0,708180,3194040,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N60_H60/result.json
+sequenceNurse-N,artigues_sat2,,60,80,one,,complete,1,62.363044287,1670.3,1169340,5515680,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N60_H80/result.json
+sequenceNurse-N,artigues_sat2,,60,84,one,,complete,1,334.991136787,1735.7,1232268,5831292,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N60_H84/result.json
+sequenceNurse-N,artigues_sat2,,60,100,one,,complete,1,82.28584916,2601.0,1743300,8462760,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N60_H100/result.json
+sequenceNurse-N,artigues_sat2,,60,112,one,,complete,1,346.957732075,3105.5,2099784,10319856,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N60_H112/result.json
+sequenceNurse-N,artigues_sat2,,60,140,one,,timeout,,,4889.7,3195780,16085160,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N60_H140/result.json
+sequenceNurse-N,artigues_sat2,,60,168,one,,complete,1,384.167081453,6343.6,4520256,23127324,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N60_H168/result.json
+sequenceNurse-N,artigues_sat2,,70,40,one,,complete,1,10.721643233,597.7,418920,1717060,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N70_H40/result.json
+sequenceNurse-N,artigues_sat2,,70,60,one,,complete,1,23.476773792,1243.7,837820,3749420,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N70_H60/result.json
+sequenceNurse-N,artigues_sat2,,70,80,one,,complete,1,73.881136092,1889.5,1379710,6465680,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N70_H80/result.json
+sequenceNurse-N,artigues_sat2,,70,84,one,,complete,1,70.816487471,2008.8,1453900,6835430,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N70_H84/result.json
+sequenceNurse-N,artigues_sat2,,70,100,one,,complete,1,110.167399601,2937.2,2053200,9911620,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N70_H100/result.json
+sequenceNurse-N,artigues_sat2,,70,112,one,,timeout,,,3527.4,2471420,12082840,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N70_H112/result.json
+sequenceNurse-N,artigues_sat2,,70,140,one,,complete,1,434.954143247,5620.4,3755500,18819780,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N70_H140/result.json
+sequenceNurse-N,artigues_sat2,,70,168,one,,complete,1,424.575284961,7257.1,5306140,27046390,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N70_H168/result.json
+sequenceNurse-N,artigues_sat2,,80,40,one,,complete,1,14.028307775,700.2,494400,1993760,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N80_H40/result.json
+sequenceNurse-N,artigues_sat2,,80,60,one,,complete,1,57.687358716,1392.8,980960,4332160,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N80_H60/result.json
+sequenceNurse-N,artigues_sat2,,80,80,one,,complete,1,90.203485266,2403.1,1608080,7452160,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N80_H80/result.json
+sequenceNurse-N,artigues_sat2,,80,84,one,,complete,1,91.302578469,2499.9,1694432,7877872,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N80_H84/result.json
+sequenceNurse-N,artigues_sat2,,80,100,one,,complete,1,111.904118341,3333.2,2385600,11406080,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N80_H100/result.json
+sequenceNurse-N,artigues_sat2,,80,112,one,,complete,1,312.999687709,3947.8,2868256,13896896,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N80_H112/result.json
+sequenceNurse-N,artigues_sat2,,80,140,one,,timeout,,,6055.3,4346720,21618240,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N80_H140/result.json
+sequenceNurse-N,artigues_sat2,,80,168,one,,timeout,,,8377.2,6129824,31042064,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N80_H168/result.json
+sequenceNurse-N,artigues_sat2,,100,40,one,,complete,1,20.855367764,890.2,648600,2553400,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N100_H40/result.json
+sequenceNurse-N,artigues_sat2,,100,60,one,,complete,1,74.414733909,1690.0,1272100,5507000,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N100_H60/result.json
+sequenceNurse-N,artigues_sat2,,100,80,one,,complete,1,357.581588805,2863.3,2071300,9437600,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N100_H80/result.json
+sequenceNurse-N,artigues_sat2,,100,84,one,,complete,1,492.425571666,3049.2,2182300,9975860,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N100_H84/result.json
+sequenceNurse-N,artigues_sat2,,100,100,one,,complete,1,412.378220979,4067.2,3058500,14410600,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N100_H100/result.json
+sequenceNurse-N,artigues_sat2,,100,112,one,,complete,1,460.60688793,5363.1,3671000,17542480,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N100_H112/result.json
+sequenceNurse-N,artigues_sat2,,100,140,one,,timeout,,,7519.6,5540500,27237000,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N100_H140/result.json
+sequenceNurse-N,artigues_sat2,,100,168,one,,timeout,,,10963.4,7790800,39059620,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N100_H168/result.json
+sequenceNurse-N,artigues_sat2,,120,40,one,,complete,1,56.192091765,1118.9,815040,3137520,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N120_H40/result.json
+sequenceNurse-N,artigues_sat2,,120,60,one,,complete,1,98.033709396,2250.2,1581600,6718560,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N120_H60/result.json
+sequenceNurse-N,artigues_sat2,,120,80,one,,complete,1,450.309661016,3388.1,2559000,11472000,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N120_H80/result.json
+sequenceNurse-N,artigues_sat2,,120,84,one,,timeout,,,3606.5,2695872,12125256,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N120_H84/result.json
+sequenceNurse-N,artigues_sat2,,120,100,one,,complete,1,454.187384172,5343.2,3762000,17476320,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N120_H100/result.json
+sequenceNurse-N,artigues_sat2,,120,112,one,,timeout,,,6044.1,4508016,21256608,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N120_H112/result.json
+sequenceNurse-N,artigues_sat2,,120,140,one,,timeout,,,9632.3,6777120,32941440,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N120_H140/result.json
+sequenceNurse-N,artigues_sat2,,120,168,one,,timeout,,,12890.8,9503184,47179992,results/supplementary/artigues_sat2/logs/sequenceNurse-N/N120_H168/result.json
+singleNurse-all (BC),artigues_sat2,1,1,40,all,projected,complete,2284,0.215818489,43.7,2090,9026,results/supplementary/artigues_sat2/logs/singleNurse-all-bc/C1_H40/result.json
+singleNurse-all (BC),artigues_sat2,1,1,50,all,projected,complete,4575,0.508898738,44.9,3008,13374,results/supplementary/artigues_sat2/logs/singleNurse-all-bc/C1_H50/result.json
+singleNurse-all (BC),artigues_sat2,1,1,60,all,projected,complete,6567,0.918113709,46.3,4086,18480,results/supplementary/artigues_sat2/logs/singleNurse-all-bc/C1_H60/result.json
+singleNurse-all (BC),artigues_sat2,1,1,70,all,projected,complete,2810,0.524947887,48.5,5892,26996,results/supplementary/artigues_sat2/logs/singleNurse-all-bc/C1_H70/result.json
+singleNurse-all (BC),artigues_sat2,1,1,80,all,projected,complete,730,0.230134961,50.0,7208,33316,results/supplementary/artigues_sat2/logs/singleNurse-all-bc/C1_H80/result.json
+singleNurse-all (BC),artigues_sat2,2,1,40,all,projected,complete,3,0.051288549,43.3,2172,9278,results/supplementary/artigues_sat2/logs/singleNurse-all-bc/C2_H40/result.json
+singleNurse-all (BC),artigues_sat2,2,1,50,all,projected,complete,3,0.059645749,44.3,3059,13456,results/supplementary/artigues_sat2/logs/singleNurse-all-bc/C2_H50/result.json
+singleNurse-all (BC),artigues_sat2,2,1,60,all,projected,complete,3,0.058076838,44.7,4086,18292,results/supplementary/artigues_sat2/logs/singleNurse-all-bc/C2_H60/result.json
+singleNurse-all (BC),artigues_sat2,2,1,70,all,projected,complete,3,0.096425556,45.5,5892,26738,results/supplementary/artigues_sat2/logs/singleNurse-all-bc/C2_H70/result.json
+singleNurse-all (BC),artigues_sat2,2,1,80,all,projected,complete,3,0.084741253,46.2,7208,33032,results/supplementary/artigues_sat2/logs/singleNurse-all-bc/C2_H80/result.json
+singleNurse-all (BC),artigues_sat2,3,1,40,all,projected,complete,137593,12.956301451,61.5,2172,9352,results/supplementary/artigues_sat2/logs/singleNurse-all-bc/C3_H40/result.json
+singleNurse-all (BC),artigues_sat2,3,1,50,all,projected,complete,388726,58.134116407,129.3,3110,13782,results/supplementary/artigues_sat2/logs/singleNurse-all-bc/C3_H50/result.json
+singleNurse-all (BC),artigues_sat2,3,1,60,all,projected,complete,718564,142.924167862,203.3,4208,18970,results/supplementary/artigues_sat2/logs/singleNurse-all-bc/C3_H60/result.json
+singleNurse-all (BC),artigues_sat2,3,1,70,all,projected,complete,105618,21.084606013,84.3,6034,27568,results/supplementary/artigues_sat2/logs/singleNurse-all-bc/C3_H70/result.json
+singleNurse-all (BC),artigues_sat2,3,1,80,all,projected,complete,22650,5.852216198,62.2,7451,34364,results/supplementary/artigues_sat2/logs/singleNurse-all-bc/C3_H80/result.json
+singleNurse-all (Tab),artigues_sat2,1,1,40,all,tabularallsat,complete,2284,0.489728932,45.9,2090,9026,results/supplementary/artigues_sat2/logs/singleNurse-all-tab/C1_H40/result.json
+singleNurse-all (Tab),artigues_sat2,1,1,50,all,tabularallsat,complete,4575,2.710211343,50.0,3008,13374,results/supplementary/artigues_sat2/logs/singleNurse-all-tab/C1_H50/result.json
+singleNurse-all (Tab),artigues_sat2,1,1,60,all,tabularallsat,complete,6567,5.066126953,60.1,4086,18480,results/supplementary/artigues_sat2/logs/singleNurse-all-tab/C1_H60/result.json
+singleNurse-all (Tab),artigues_sat2,1,1,70,all,tabularallsat,complete,2810,3.317445172,53.2,5892,26996,results/supplementary/artigues_sat2/logs/singleNurse-all-tab/C1_H70/result.json
+singleNurse-all (Tab),artigues_sat2,1,1,80,all,tabularallsat,complete,730,0.562822216,50.1,7208,33316,results/supplementary/artigues_sat2/logs/singleNurse-all-tab/C1_H80/result.json
+singleNurse-all (Tab),artigues_sat2,2,1,40,all,tabularallsat,complete,3,1.349356969,48.1,2172,9278,results/supplementary/artigues_sat2/logs/singleNurse-all-tab/C2_H40/result.json
+singleNurse-all (Tab),artigues_sat2,2,1,50,all,tabularallsat,complete,3,41.866557859,75.8,3059,13456,results/supplementary/artigues_sat2/logs/singleNurse-all-tab/C2_H50/result.json
+singleNurse-all (Tab),artigues_sat2,2,1,60,all,tabularallsat,complete,3,54.659531777,77.3,4086,18292,results/supplementary/artigues_sat2/logs/singleNurse-all-tab/C2_H60/result.json
+singleNurse-all (Tab),artigues_sat2,2,1,70,all,tabularallsat,complete,3,71.424592775,77.0,5892,26738,results/supplementary/artigues_sat2/logs/singleNurse-all-tab/C2_H70/result.json
+singleNurse-all (Tab),artigues_sat2,2,1,80,all,tabularallsat,complete,3,80.023292256,78.3,7208,33032,results/supplementary/artigues_sat2/logs/singleNurse-all-tab/C2_H80/result.json
+singleNurse-all (Tab),artigues_sat2,3,1,40,all,tabularallsat,complete,137593,2.716276938,47.2,2172,9352,results/supplementary/artigues_sat2/logs/singleNurse-all-tab/C3_H40/result.json
+singleNurse-all (Tab),artigues_sat2,3,1,50,all,tabularallsat,complete,388726,7.592481402,46.9,3110,13782,results/supplementary/artigues_sat2/logs/singleNurse-all-tab/C3_H50/result.json
+singleNurse-all (Tab),artigues_sat2,3,1,60,all,tabularallsat,complete,718564,17.0158321,47.6,4208,18970,results/supplementary/artigues_sat2/logs/singleNurse-all-tab/C3_H60/result.json
+singleNurse-all (Tab),artigues_sat2,3,1,70,all,tabularallsat,complete,105618,4.350709114,50.8,6034,27568,results/supplementary/artigues_sat2/logs/singleNurse-all-tab/C3_H70/result.json
+singleNurse-all (Tab),artigues_sat2,3,1,80,all,tabularallsat,complete,22650,2.794155332,52.0,7451,34364,results/supplementary/artigues_sat2/logs/singleNurse-all-tab/C3_H80/result.json
+singleNurse-one,artigues_sat2,1,1,40,one,,complete,1,0.042412863,23.9,2090,9026,results/supplementary/artigues_sat2/logs/singleNurse-one/C1_H40/result.json
+singleNurse-one,artigues_sat2,1,1,50,one,,complete,1,0.045133095,44.1,3008,13374,results/supplementary/artigues_sat2/logs/singleNurse-one/C1_H50/result.json
+singleNurse-one,artigues_sat2,1,1,60,one,,complete,1,0.049627573,45.4,4086,18480,results/supplementary/artigues_sat2/logs/singleNurse-one/C1_H60/result.json
+singleNurse-one,artigues_sat2,1,1,70,one,,complete,1,0.057108659,46.8,5892,26996,results/supplementary/artigues_sat2/logs/singleNurse-one/C1_H70/result.json
+singleNurse-one,artigues_sat2,1,1,80,one,,complete,1,0.072862238,46.5,7208,33316,results/supplementary/artigues_sat2/logs/singleNurse-one/C1_H80/result.json
+singleNurse-one,artigues_sat2,2,1,40,one,,complete,1,0.043520531,24.0,2172,9278,results/supplementary/artigues_sat2/logs/singleNurse-one/C2_H40/result.json
+singleNurse-one,artigues_sat2,2,1,50,one,,complete,1,0.046774497,44.2,3059,13456,results/supplementary/artigues_sat2/logs/singleNurse-one/C2_H50/result.json
+singleNurse-one,artigues_sat2,2,1,60,one,,complete,1,0.05526997,45.1,4086,18292,results/supplementary/artigues_sat2/logs/singleNurse-one/C2_H60/result.json
+singleNurse-one,artigues_sat2,2,1,70,one,,complete,1,0.079879766,45.8,5892,26738,results/supplementary/artigues_sat2/logs/singleNurse-one/C2_H70/result.json
+singleNurse-one,artigues_sat2,2,1,80,one,,complete,1,0.081910292,46.0,7208,33032,results/supplementary/artigues_sat2/logs/singleNurse-one/C2_H80/result.json
+singleNurse-one,artigues_sat2,3,1,40,one,,complete,1,0.04235391,24.0,2172,9352,results/supplementary/artigues_sat2/logs/singleNurse-one/C3_H40/result.json
+singleNurse-one,artigues_sat2,3,1,50,one,,complete,1,0.046173856,44.3,3110,13782,results/supplementary/artigues_sat2/logs/singleNurse-one/C3_H50/result.json
+singleNurse-one,artigues_sat2,3,1,60,one,,complete,1,0.046807293,45.6,4208,18970,results/supplementary/artigues_sat2/logs/singleNurse-one/C3_H60/result.json
+singleNurse-one,artigues_sat2,3,1,70,one,,complete,1,0.058975447,46.5,6034,27568,results/supplementary/artigues_sat2/logs/singleNurse-one/C3_H70/result.json
+singleNurse-one,artigues_sat2,3,1,80,one,,complete,1,0.067049089,46.6,7451,34364,results/supplementary/artigues_sat2/logs/singleNurse-one/C3_H80/result.json

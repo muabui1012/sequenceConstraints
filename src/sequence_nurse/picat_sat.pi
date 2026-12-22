@@ -1,0 +1,9 @@
+import sat.
+
+include "picat_constraints.pi".
+include "../sequence_nurse_n/picat_n_constraints.pi".
+include "picat_sat_runtime.pi".
+
+main => report_picat_sat_error($invalid_arguments([])).
+main(Args) =>
+    catch(run_sequence_picat_sat(Args, 4), Error, report_picat_sat_error(Error)).

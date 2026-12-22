@@ -1,0 +1,4601 @@
+{
+  "assignment_semantics": "exactly_one_shift_per_nurse_per_day",
+  "coverage_semantics": "minimum_per_day_per_working_shift",
+  "days": 80,
+  "demand": [
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    },
+    {
+      "D": 18,
+      "E": 18,
+      "N": 18
+    }
+  ],
+  "demand_enabled": true,
+  "generation": {
+    "demand_per_working_shift": 18,
+    "demand_percent": 15,
+    "demand_percent_bounds": {
+      "maximum": 15,
+      "minimum": 15
+    },
+    "demand_rounding": "floor(N*percent/100)",
+    "derivation": {
+      "mask_sampling": "source RNG realization; new generator mask discarded",
+      "method": "replace_demand_preserve_hard_shift_off",
+      "source_dataset": "sequence_nurse_n_shift10_demand20_v1_seed20260916",
+      "source_demand_percent": 20,
+      "source_instance_id": "sequence_nurse_n_shift_off_demand_range_v1_so10-10_d20-20_N120_H80_seed20260916",
+      "source_instance_path": "instances/sequence_nurse_n_shift_off_demand_range_v1_so10-10_d20-20_N120_H80_seed20260916.json",
+      "source_instance_seed": 9783970012144001902,
+      "source_instance_sha256": "ab9c09fae73f29a89b4998e082f118c6bcfd597f70a8e841b1905802025bb900"
+    },
+    "feasibility": "UNKNOWN",
+    "instance_seed": 14514149514235257316,
+    "rate_sampling_scope": "one_integer_percentage_per_instance",
+    "seed": 20260916,
+    "selection_by_solver_runtime": false,
+    "selection_by_solver_status": false,
+    "shift_off_count_per_nurse": 8,
+    "shift_off_count_rounding": "ceil(H*percent/100)",
+    "shift_off_percent": 10,
+    "shift_off_percent_bounds": {
+      "maximum": 10,
+      "minimum": 10
+    },
+    "shift_off_sampling": "copied_unchanged_from_source_instance",
+    "uses_witness": false,
+    "version": "shift_off_demand_range_v1"
+  },
+  "hard_shift_off": [
+    [
+      {
+        "day": 12,
+        "shift": "D"
+      },
+      {
+        "day": 20,
+        "shift": "E"
+      },
+      {
+        "day": 22,
+        "shift": "E"
+      },
+      {
+        "day": 45,
+        "shift": "D"
+      },
+      {
+        "day": 46,
+        "shift": "E"
+      },
+      {
+        "day": 67,
+        "shift": "E"
+      },
+      {
+        "day": 72,
+        "shift": "N"
+      },
+      {
+        "day": 75,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 1,
+        "shift": "D"
+      },
+      {
+        "day": 23,
+        "shift": "E"
+      },
+      {
+        "day": 51,
+        "shift": "E"
+      },
+      {
+        "day": 53,
+        "shift": "E"
+      },
+      {
+        "day": 54,
+        "shift": "N"
+      },
+      {
+        "day": 56,
+        "shift": "N"
+      },
+      {
+        "day": 67,
+        "shift": "D"
+      },
+      {
+        "day": 75,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 12,
+        "shift": "E"
+      },
+      {
+        "day": 16,
+        "shift": "E"
+      },
+      {
+        "day": 44,
+        "shift": "E"
+      },
+      {
+        "day": 50,
+        "shift": "N"
+      },
+      {
+        "day": 52,
+        "shift": "N"
+      },
+      {
+        "day": 54,
+        "shift": "D"
+      },
+      {
+        "day": 72,
+        "shift": "N"
+      },
+      {
+        "day": 80,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 3,
+        "shift": "N"
+      },
+      {
+        "day": 9,
+        "shift": "N"
+      },
+      {
+        "day": 31,
+        "shift": "E"
+      },
+      {
+        "day": 36,
+        "shift": "E"
+      },
+      {
+        "day": 64,
+        "shift": "E"
+      },
+      {
+        "day": 66,
+        "shift": "E"
+      },
+      {
+        "day": 68,
+        "shift": "D"
+      },
+      {
+        "day": 77,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 5,
+        "shift": "E"
+      },
+      {
+        "day": 15,
+        "shift": "D"
+      },
+      {
+        "day": 19,
+        "shift": "E"
+      },
+      {
+        "day": 62,
+        "shift": "D"
+      },
+      {
+        "day": 66,
+        "shift": "D"
+      },
+      {
+        "day": 69,
+        "shift": "E"
+      },
+      {
+        "day": 71,
+        "shift": "E"
+      },
+      {
+        "day": 80,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 9,
+        "shift": "D"
+      },
+      {
+        "day": 32,
+        "shift": "E"
+      },
+      {
+        "day": 37,
+        "shift": "D"
+      },
+      {
+        "day": 40,
+        "shift": "D"
+      },
+      {
+        "day": 60,
+        "shift": "N"
+      },
+      {
+        "day": 66,
+        "shift": "E"
+      },
+      {
+        "day": 68,
+        "shift": "D"
+      },
+      {
+        "day": 70,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 30,
+        "shift": "E"
+      },
+      {
+        "day": 31,
+        "shift": "E"
+      },
+      {
+        "day": 32,
+        "shift": "D"
+      },
+      {
+        "day": 39,
+        "shift": "N"
+      },
+      {
+        "day": 57,
+        "shift": "D"
+      },
+      {
+        "day": 64,
+        "shift": "E"
+      },
+      {
+        "day": 66,
+        "shift": "E"
+      },
+      {
+        "day": 74,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 27,
+        "shift": "D"
+      },
+      {
+        "day": 41,
+        "shift": "E"
+      },
+      {
+        "day": 49,
+        "shift": "E"
+      },
+      {
+        "day": 53,
+        "shift": "N"
+      },
+      {
+        "day": 63,
+        "shift": "E"
+      },
+      {
+        "day": 73,
+        "shift": "E"
+      },
+      {
+        "day": 75,
+        "shift": "D"
+      },
+      {
+        "day": 78,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 18,
+        "shift": "D"
+      },
+      {
+        "day": 25,
+        "shift": "E"
+      },
+      {
+        "day": 31,
+        "shift": "D"
+      },
+      {
+        "day": 36,
+        "shift": "D"
+      },
+      {
+        "day": 46,
+        "shift": "N"
+      },
+      {
+        "day": 65,
+        "shift": "N"
+      },
+      {
+        "day": 67,
+        "shift": "D"
+      },
+      {
+        "day": 75,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 25,
+        "shift": "D"
+      },
+      {
+        "day": 26,
+        "shift": "E"
+      },
+      {
+        "day": 33,
+        "shift": "N"
+      },
+      {
+        "day": 55,
+        "shift": "E"
+      },
+      {
+        "day": 60,
+        "shift": "N"
+      },
+      {
+        "day": 65,
+        "shift": "E"
+      },
+      {
+        "day": 67,
+        "shift": "N"
+      },
+      {
+        "day": 75,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 17,
+        "shift": "D"
+      },
+      {
+        "day": 39,
+        "shift": "N"
+      },
+      {
+        "day": 41,
+        "shift": "N"
+      },
+      {
+        "day": 44,
+        "shift": "D"
+      },
+      {
+        "day": 47,
+        "shift": "E"
+      },
+      {
+        "day": 51,
+        "shift": "E"
+      },
+      {
+        "day": 56,
+        "shift": "E"
+      },
+      {
+        "day": 59,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 1,
+        "shift": "D"
+      },
+      {
+        "day": 10,
+        "shift": "N"
+      },
+      {
+        "day": 26,
+        "shift": "D"
+      },
+      {
+        "day": 29,
+        "shift": "N"
+      },
+      {
+        "day": 31,
+        "shift": "N"
+      },
+      {
+        "day": 42,
+        "shift": "N"
+      },
+      {
+        "day": 49,
+        "shift": "N"
+      },
+      {
+        "day": 60,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 9,
+        "shift": "D"
+      },
+      {
+        "day": 12,
+        "shift": "N"
+      },
+      {
+        "day": 24,
+        "shift": "E"
+      },
+      {
+        "day": 38,
+        "shift": "N"
+      },
+      {
+        "day": 41,
+        "shift": "N"
+      },
+      {
+        "day": 55,
+        "shift": "E"
+      },
+      {
+        "day": 73,
+        "shift": "E"
+      },
+      {
+        "day": 74,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 22,
+        "shift": "N"
+      },
+      {
+        "day": 28,
+        "shift": "E"
+      },
+      {
+        "day": 35,
+        "shift": "D"
+      },
+      {
+        "day": 52,
+        "shift": "D"
+      },
+      {
+        "day": 53,
+        "shift": "N"
+      },
+      {
+        "day": 68,
+        "shift": "N"
+      },
+      {
+        "day": 70,
+        "shift": "E"
+      },
+      {
+        "day": 77,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 11,
+        "shift": "N"
+      },
+      {
+        "day": 15,
+        "shift": "E"
+      },
+      {
+        "day": 20,
+        "shift": "E"
+      },
+      {
+        "day": 27,
+        "shift": "D"
+      },
+      {
+        "day": 55,
+        "shift": "E"
+      },
+      {
+        "day": 63,
+        "shift": "D"
+      },
+      {
+        "day": 73,
+        "shift": "E"
+      },
+      {
+        "day": 77,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 8,
+        "shift": "D"
+      },
+      {
+        "day": 16,
+        "shift": "D"
+      },
+      {
+        "day": 35,
+        "shift": "D"
+      },
+      {
+        "day": 39,
+        "shift": "D"
+      },
+      {
+        "day": 40,
+        "shift": "E"
+      },
+      {
+        "day": 67,
+        "shift": "D"
+      },
+      {
+        "day": 71,
+        "shift": "N"
+      },
+      {
+        "day": 74,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 22,
+        "shift": "E"
+      },
+      {
+        "day": 23,
+        "shift": "E"
+      },
+      {
+        "day": 42,
+        "shift": "D"
+      },
+      {
+        "day": 50,
+        "shift": "E"
+      },
+      {
+        "day": 73,
+        "shift": "N"
+      },
+      {
+        "day": 74,
+        "shift": "N"
+      },
+      {
+        "day": 77,
+        "shift": "E"
+      },
+      {
+        "day": 79,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 6,
+        "shift": "N"
+      },
+      {
+        "day": 21,
+        "shift": "D"
+      },
+      {
+        "day": 22,
+        "shift": "N"
+      },
+      {
+        "day": 25,
+        "shift": "N"
+      },
+      {
+        "day": 28,
+        "shift": "N"
+      },
+      {
+        "day": 42,
+        "shift": "D"
+      },
+      {
+        "day": 55,
+        "shift": "N"
+      },
+      {
+        "day": 77,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 25,
+        "shift": "D"
+      },
+      {
+        "day": 32,
+        "shift": "E"
+      },
+      {
+        "day": 38,
+        "shift": "N"
+      },
+      {
+        "day": 43,
+        "shift": "E"
+      },
+      {
+        "day": 47,
+        "shift": "D"
+      },
+      {
+        "day": 66,
+        "shift": "D"
+      },
+      {
+        "day": 68,
+        "shift": "E"
+      },
+      {
+        "day": 72,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 11,
+        "shift": "E"
+      },
+      {
+        "day": 18,
+        "shift": "E"
+      },
+      {
+        "day": 44,
+        "shift": "E"
+      },
+      {
+        "day": 47,
+        "shift": "N"
+      },
+      {
+        "day": 49,
+        "shift": "N"
+      },
+      {
+        "day": 52,
+        "shift": "E"
+      },
+      {
+        "day": 58,
+        "shift": "N"
+      },
+      {
+        "day": 74,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 6,
+        "shift": "E"
+      },
+      {
+        "day": 9,
+        "shift": "D"
+      },
+      {
+        "day": 10,
+        "shift": "E"
+      },
+      {
+        "day": 27,
+        "shift": "E"
+      },
+      {
+        "day": 34,
+        "shift": "N"
+      },
+      {
+        "day": 37,
+        "shift": "E"
+      },
+      {
+        "day": 40,
+        "shift": "E"
+      },
+      {
+        "day": 63,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 3,
+        "shift": "E"
+      },
+      {
+        "day": 10,
+        "shift": "E"
+      },
+      {
+        "day": 12,
+        "shift": "N"
+      },
+      {
+        "day": 27,
+        "shift": "E"
+      },
+      {
+        "day": 34,
+        "shift": "D"
+      },
+      {
+        "day": 59,
+        "shift": "E"
+      },
+      {
+        "day": 60,
+        "shift": "D"
+      },
+      {
+        "day": 78,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 12,
+        "shift": "N"
+      },
+      {
+        "day": 15,
+        "shift": "E"
+      },
+      {
+        "day": 17,
+        "shift": "E"
+      },
+      {
+        "day": 31,
+        "shift": "D"
+      },
+      {
+        "day": 32,
+        "shift": "N"
+      },
+      {
+        "day": 46,
+        "shift": "N"
+      },
+      {
+        "day": 52,
+        "shift": "D"
+      },
+      {
+        "day": 72,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 2,
+        "shift": "N"
+      },
+      {
+        "day": 3,
+        "shift": "D"
+      },
+      {
+        "day": 12,
+        "shift": "E"
+      },
+      {
+        "day": 20,
+        "shift": "N"
+      },
+      {
+        "day": 30,
+        "shift": "D"
+      },
+      {
+        "day": 41,
+        "shift": "N"
+      },
+      {
+        "day": 66,
+        "shift": "E"
+      },
+      {
+        "day": 76,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 15,
+        "shift": "D"
+      },
+      {
+        "day": 20,
+        "shift": "D"
+      },
+      {
+        "day": 22,
+        "shift": "D"
+      },
+      {
+        "day": 24,
+        "shift": "E"
+      },
+      {
+        "day": 31,
+        "shift": "N"
+      },
+      {
+        "day": 57,
+        "shift": "D"
+      },
+      {
+        "day": 71,
+        "shift": "N"
+      },
+      {
+        "day": 77,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 15,
+        "shift": "E"
+      },
+      {
+        "day": 33,
+        "shift": "E"
+      },
+      {
+        "day": 46,
+        "shift": "N"
+      },
+      {
+        "day": 48,
+        "shift": "D"
+      },
+      {
+        "day": 49,
+        "shift": "E"
+      },
+      {
+        "day": 53,
+        "shift": "N"
+      },
+      {
+        "day": 63,
+        "shift": "N"
+      },
+      {
+        "day": 69,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 20,
+        "shift": "D"
+      },
+      {
+        "day": 32,
+        "shift": "D"
+      },
+      {
+        "day": 39,
+        "shift": "D"
+      },
+      {
+        "day": 56,
+        "shift": "N"
+      },
+      {
+        "day": 60,
+        "shift": "E"
+      },
+      {
+        "day": 63,
+        "shift": "E"
+      },
+      {
+        "day": 65,
+        "shift": "E"
+      },
+      {
+        "day": 77,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 2,
+        "shift": "D"
+      },
+      {
+        "day": 31,
+        "shift": "D"
+      },
+      {
+        "day": 37,
+        "shift": "N"
+      },
+      {
+        "day": 59,
+        "shift": "N"
+      },
+      {
+        "day": 66,
+        "shift": "E"
+      },
+      {
+        "day": 72,
+        "shift": "N"
+      },
+      {
+        "day": 75,
+        "shift": "N"
+      },
+      {
+        "day": 76,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 9,
+        "shift": "N"
+      },
+      {
+        "day": 21,
+        "shift": "E"
+      },
+      {
+        "day": 22,
+        "shift": "E"
+      },
+      {
+        "day": 29,
+        "shift": "N"
+      },
+      {
+        "day": 40,
+        "shift": "E"
+      },
+      {
+        "day": 41,
+        "shift": "N"
+      },
+      {
+        "day": 43,
+        "shift": "E"
+      },
+      {
+        "day": 53,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 2,
+        "shift": "D"
+      },
+      {
+        "day": 19,
+        "shift": "E"
+      },
+      {
+        "day": 20,
+        "shift": "D"
+      },
+      {
+        "day": 23,
+        "shift": "E"
+      },
+      {
+        "day": 29,
+        "shift": "N"
+      },
+      {
+        "day": 30,
+        "shift": "E"
+      },
+      {
+        "day": 57,
+        "shift": "E"
+      },
+      {
+        "day": 75,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 17,
+        "shift": "E"
+      },
+      {
+        "day": 22,
+        "shift": "N"
+      },
+      {
+        "day": 29,
+        "shift": "D"
+      },
+      {
+        "day": 33,
+        "shift": "E"
+      },
+      {
+        "day": 38,
+        "shift": "D"
+      },
+      {
+        "day": 42,
+        "shift": "N"
+      },
+      {
+        "day": 58,
+        "shift": "E"
+      },
+      {
+        "day": 62,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 15,
+        "shift": "D"
+      },
+      {
+        "day": 18,
+        "shift": "D"
+      },
+      {
+        "day": 30,
+        "shift": "E"
+      },
+      {
+        "day": 52,
+        "shift": "D"
+      },
+      {
+        "day": 57,
+        "shift": "N"
+      },
+      {
+        "day": 58,
+        "shift": "E"
+      },
+      {
+        "day": 61,
+        "shift": "D"
+      },
+      {
+        "day": 73,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 5,
+        "shift": "D"
+      },
+      {
+        "day": 12,
+        "shift": "D"
+      },
+      {
+        "day": 20,
+        "shift": "D"
+      },
+      {
+        "day": 32,
+        "shift": "D"
+      },
+      {
+        "day": 55,
+        "shift": "N"
+      },
+      {
+        "day": 59,
+        "shift": "E"
+      },
+      {
+        "day": 72,
+        "shift": "N"
+      },
+      {
+        "day": 78,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 2,
+        "shift": "D"
+      },
+      {
+        "day": 5,
+        "shift": "N"
+      },
+      {
+        "day": 17,
+        "shift": "E"
+      },
+      {
+        "day": 25,
+        "shift": "D"
+      },
+      {
+        "day": 30,
+        "shift": "N"
+      },
+      {
+        "day": 39,
+        "shift": "D"
+      },
+      {
+        "day": 66,
+        "shift": "D"
+      },
+      {
+        "day": 79,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 7,
+        "shift": "N"
+      },
+      {
+        "day": 17,
+        "shift": "D"
+      },
+      {
+        "day": 31,
+        "shift": "N"
+      },
+      {
+        "day": 35,
+        "shift": "E"
+      },
+      {
+        "day": 39,
+        "shift": "N"
+      },
+      {
+        "day": 45,
+        "shift": "N"
+      },
+      {
+        "day": 56,
+        "shift": "D"
+      },
+      {
+        "day": 65,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 7,
+        "shift": "D"
+      },
+      {
+        "day": 14,
+        "shift": "N"
+      },
+      {
+        "day": 19,
+        "shift": "D"
+      },
+      {
+        "day": 31,
+        "shift": "E"
+      },
+      {
+        "day": 39,
+        "shift": "N"
+      },
+      {
+        "day": 44,
+        "shift": "N"
+      },
+      {
+        "day": 71,
+        "shift": "N"
+      },
+      {
+        "day": 78,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 3,
+        "shift": "N"
+      },
+      {
+        "day": 11,
+        "shift": "N"
+      },
+      {
+        "day": 33,
+        "shift": "D"
+      },
+      {
+        "day": 38,
+        "shift": "E"
+      },
+      {
+        "day": 47,
+        "shift": "N"
+      },
+      {
+        "day": 60,
+        "shift": "N"
+      },
+      {
+        "day": 62,
+        "shift": "E"
+      },
+      {
+        "day": 63,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 4,
+        "shift": "D"
+      },
+      {
+        "day": 9,
+        "shift": "E"
+      },
+      {
+        "day": 14,
+        "shift": "E"
+      },
+      {
+        "day": 17,
+        "shift": "D"
+      },
+      {
+        "day": 19,
+        "shift": "N"
+      },
+      {
+        "day": 32,
+        "shift": "D"
+      },
+      {
+        "day": 57,
+        "shift": "D"
+      },
+      {
+        "day": 63,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 2,
+        "shift": "D"
+      },
+      {
+        "day": 4,
+        "shift": "E"
+      },
+      {
+        "day": 13,
+        "shift": "E"
+      },
+      {
+        "day": 27,
+        "shift": "E"
+      },
+      {
+        "day": 32,
+        "shift": "E"
+      },
+      {
+        "day": 38,
+        "shift": "E"
+      },
+      {
+        "day": 42,
+        "shift": "E"
+      },
+      {
+        "day": 76,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 2,
+        "shift": "D"
+      },
+      {
+        "day": 30,
+        "shift": "D"
+      },
+      {
+        "day": 42,
+        "shift": "D"
+      },
+      {
+        "day": 59,
+        "shift": "N"
+      },
+      {
+        "day": 61,
+        "shift": "D"
+      },
+      {
+        "day": 76,
+        "shift": "N"
+      },
+      {
+        "day": 77,
+        "shift": "E"
+      },
+      {
+        "day": 80,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 20,
+        "shift": "E"
+      },
+      {
+        "day": 24,
+        "shift": "D"
+      },
+      {
+        "day": 48,
+        "shift": "D"
+      },
+      {
+        "day": 59,
+        "shift": "E"
+      },
+      {
+        "day": 61,
+        "shift": "D"
+      },
+      {
+        "day": 64,
+        "shift": "D"
+      },
+      {
+        "day": 68,
+        "shift": "D"
+      },
+      {
+        "day": 70,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 32,
+        "shift": "N"
+      },
+      {
+        "day": 38,
+        "shift": "N"
+      },
+      {
+        "day": 51,
+        "shift": "N"
+      },
+      {
+        "day": 52,
+        "shift": "N"
+      },
+      {
+        "day": 59,
+        "shift": "D"
+      },
+      {
+        "day": 61,
+        "shift": "E"
+      },
+      {
+        "day": 63,
+        "shift": "E"
+      },
+      {
+        "day": 71,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 10,
+        "shift": "E"
+      },
+      {
+        "day": 16,
+        "shift": "E"
+      },
+      {
+        "day": 18,
+        "shift": "E"
+      },
+      {
+        "day": 19,
+        "shift": "N"
+      },
+      {
+        "day": 57,
+        "shift": "N"
+      },
+      {
+        "day": 60,
+        "shift": "E"
+      },
+      {
+        "day": 72,
+        "shift": "N"
+      },
+      {
+        "day": 78,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 6,
+        "shift": "D"
+      },
+      {
+        "day": 9,
+        "shift": "D"
+      },
+      {
+        "day": 10,
+        "shift": "E"
+      },
+      {
+        "day": 11,
+        "shift": "D"
+      },
+      {
+        "day": 26,
+        "shift": "N"
+      },
+      {
+        "day": 30,
+        "shift": "D"
+      },
+      {
+        "day": 46,
+        "shift": "E"
+      },
+      {
+        "day": 77,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 6,
+        "shift": "N"
+      },
+      {
+        "day": 17,
+        "shift": "E"
+      },
+      {
+        "day": 26,
+        "shift": "E"
+      },
+      {
+        "day": 36,
+        "shift": "N"
+      },
+      {
+        "day": 38,
+        "shift": "D"
+      },
+      {
+        "day": 47,
+        "shift": "E"
+      },
+      {
+        "day": 55,
+        "shift": "N"
+      },
+      {
+        "day": 70,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 4,
+        "shift": "D"
+      },
+      {
+        "day": 17,
+        "shift": "E"
+      },
+      {
+        "day": 23,
+        "shift": "E"
+      },
+      {
+        "day": 28,
+        "shift": "N"
+      },
+      {
+        "day": 32,
+        "shift": "D"
+      },
+      {
+        "day": 35,
+        "shift": "N"
+      },
+      {
+        "day": 43,
+        "shift": "D"
+      },
+      {
+        "day": 52,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 15,
+        "shift": "N"
+      },
+      {
+        "day": 21,
+        "shift": "E"
+      },
+      {
+        "day": 35,
+        "shift": "D"
+      },
+      {
+        "day": 38,
+        "shift": "D"
+      },
+      {
+        "day": 40,
+        "shift": "N"
+      },
+      {
+        "day": 45,
+        "shift": "E"
+      },
+      {
+        "day": 68,
+        "shift": "E"
+      },
+      {
+        "day": 77,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 1,
+        "shift": "N"
+      },
+      {
+        "day": 7,
+        "shift": "D"
+      },
+      {
+        "day": 11,
+        "shift": "D"
+      },
+      {
+        "day": 32,
+        "shift": "E"
+      },
+      {
+        "day": 44,
+        "shift": "N"
+      },
+      {
+        "day": 49,
+        "shift": "N"
+      },
+      {
+        "day": 58,
+        "shift": "D"
+      },
+      {
+        "day": 60,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 12,
+        "shift": "E"
+      },
+      {
+        "day": 29,
+        "shift": "E"
+      },
+      {
+        "day": 37,
+        "shift": "D"
+      },
+      {
+        "day": 47,
+        "shift": "E"
+      },
+      {
+        "day": 51,
+        "shift": "E"
+      },
+      {
+        "day": 66,
+        "shift": "E"
+      },
+      {
+        "day": 69,
+        "shift": "E"
+      },
+      {
+        "day": 77,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 1,
+        "shift": "D"
+      },
+      {
+        "day": 4,
+        "shift": "E"
+      },
+      {
+        "day": 7,
+        "shift": "D"
+      },
+      {
+        "day": 9,
+        "shift": "E"
+      },
+      {
+        "day": 14,
+        "shift": "N"
+      },
+      {
+        "day": 52,
+        "shift": "N"
+      },
+      {
+        "day": 53,
+        "shift": "D"
+      },
+      {
+        "day": 70,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 1,
+        "shift": "E"
+      },
+      {
+        "day": 8,
+        "shift": "E"
+      },
+      {
+        "day": 23,
+        "shift": "N"
+      },
+      {
+        "day": 45,
+        "shift": "N"
+      },
+      {
+        "day": 54,
+        "shift": "N"
+      },
+      {
+        "day": 63,
+        "shift": "D"
+      },
+      {
+        "day": 65,
+        "shift": "E"
+      },
+      {
+        "day": 71,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 21,
+        "shift": "D"
+      },
+      {
+        "day": 23,
+        "shift": "E"
+      },
+      {
+        "day": 39,
+        "shift": "E"
+      },
+      {
+        "day": 55,
+        "shift": "E"
+      },
+      {
+        "day": 58,
+        "shift": "D"
+      },
+      {
+        "day": 64,
+        "shift": "N"
+      },
+      {
+        "day": 66,
+        "shift": "D"
+      },
+      {
+        "day": 74,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 3,
+        "shift": "E"
+      },
+      {
+        "day": 4,
+        "shift": "D"
+      },
+      {
+        "day": 38,
+        "shift": "E"
+      },
+      {
+        "day": 49,
+        "shift": "N"
+      },
+      {
+        "day": 51,
+        "shift": "E"
+      },
+      {
+        "day": 53,
+        "shift": "D"
+      },
+      {
+        "day": 67,
+        "shift": "E"
+      },
+      {
+        "day": 75,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 10,
+        "shift": "N"
+      },
+      {
+        "day": 13,
+        "shift": "E"
+      },
+      {
+        "day": 14,
+        "shift": "N"
+      },
+      {
+        "day": 50,
+        "shift": "E"
+      },
+      {
+        "day": 55,
+        "shift": "E"
+      },
+      {
+        "day": 73,
+        "shift": "D"
+      },
+      {
+        "day": 74,
+        "shift": "E"
+      },
+      {
+        "day": 79,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 5,
+        "shift": "E"
+      },
+      {
+        "day": 10,
+        "shift": "E"
+      },
+      {
+        "day": 11,
+        "shift": "N"
+      },
+      {
+        "day": 14,
+        "shift": "N"
+      },
+      {
+        "day": 15,
+        "shift": "N"
+      },
+      {
+        "day": 19,
+        "shift": "E"
+      },
+      {
+        "day": 22,
+        "shift": "D"
+      },
+      {
+        "day": 48,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 11,
+        "shift": "N"
+      },
+      {
+        "day": 14,
+        "shift": "E"
+      },
+      {
+        "day": 19,
+        "shift": "E"
+      },
+      {
+        "day": 25,
+        "shift": "E"
+      },
+      {
+        "day": 44,
+        "shift": "D"
+      },
+      {
+        "day": 56,
+        "shift": "D"
+      },
+      {
+        "day": 63,
+        "shift": "E"
+      },
+      {
+        "day": 69,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 26,
+        "shift": "E"
+      },
+      {
+        "day": 30,
+        "shift": "D"
+      },
+      {
+        "day": 31,
+        "shift": "E"
+      },
+      {
+        "day": 32,
+        "shift": "D"
+      },
+      {
+        "day": 33,
+        "shift": "E"
+      },
+      {
+        "day": 63,
+        "shift": "D"
+      },
+      {
+        "day": 65,
+        "shift": "N"
+      },
+      {
+        "day": 78,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 5,
+        "shift": "D"
+      },
+      {
+        "day": 10,
+        "shift": "E"
+      },
+      {
+        "day": 13,
+        "shift": "N"
+      },
+      {
+        "day": 24,
+        "shift": "D"
+      },
+      {
+        "day": 35,
+        "shift": "E"
+      },
+      {
+        "day": 39,
+        "shift": "D"
+      },
+      {
+        "day": 45,
+        "shift": "N"
+      },
+      {
+        "day": 64,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 8,
+        "shift": "N"
+      },
+      {
+        "day": 25,
+        "shift": "N"
+      },
+      {
+        "day": 38,
+        "shift": "D"
+      },
+      {
+        "day": 46,
+        "shift": "E"
+      },
+      {
+        "day": 57,
+        "shift": "E"
+      },
+      {
+        "day": 65,
+        "shift": "D"
+      },
+      {
+        "day": 78,
+        "shift": "N"
+      },
+      {
+        "day": 79,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 1,
+        "shift": "N"
+      },
+      {
+        "day": 16,
+        "shift": "D"
+      },
+      {
+        "day": 19,
+        "shift": "D"
+      },
+      {
+        "day": 34,
+        "shift": "E"
+      },
+      {
+        "day": 42,
+        "shift": "E"
+      },
+      {
+        "day": 43,
+        "shift": "N"
+      },
+      {
+        "day": 58,
+        "shift": "D"
+      },
+      {
+        "day": 72,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 5,
+        "shift": "N"
+      },
+      {
+        "day": 18,
+        "shift": "E"
+      },
+      {
+        "day": 36,
+        "shift": "D"
+      },
+      {
+        "day": 52,
+        "shift": "N"
+      },
+      {
+        "day": 54,
+        "shift": "D"
+      },
+      {
+        "day": 56,
+        "shift": "N"
+      },
+      {
+        "day": 61,
+        "shift": "N"
+      },
+      {
+        "day": 70,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 4,
+        "shift": "E"
+      },
+      {
+        "day": 7,
+        "shift": "E"
+      },
+      {
+        "day": 16,
+        "shift": "D"
+      },
+      {
+        "day": 20,
+        "shift": "N"
+      },
+      {
+        "day": 21,
+        "shift": "E"
+      },
+      {
+        "day": 30,
+        "shift": "D"
+      },
+      {
+        "day": 33,
+        "shift": "E"
+      },
+      {
+        "day": 36,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 23,
+        "shift": "E"
+      },
+      {
+        "day": 31,
+        "shift": "N"
+      },
+      {
+        "day": 39,
+        "shift": "D"
+      },
+      {
+        "day": 40,
+        "shift": "D"
+      },
+      {
+        "day": 61,
+        "shift": "N"
+      },
+      {
+        "day": 66,
+        "shift": "E"
+      },
+      {
+        "day": 69,
+        "shift": "E"
+      },
+      {
+        "day": 78,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 14,
+        "shift": "E"
+      },
+      {
+        "day": 16,
+        "shift": "D"
+      },
+      {
+        "day": 19,
+        "shift": "D"
+      },
+      {
+        "day": 22,
+        "shift": "D"
+      },
+      {
+        "day": 25,
+        "shift": "E"
+      },
+      {
+        "day": 26,
+        "shift": "E"
+      },
+      {
+        "day": 50,
+        "shift": "N"
+      },
+      {
+        "day": 68,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 13,
+        "shift": "E"
+      },
+      {
+        "day": 14,
+        "shift": "E"
+      },
+      {
+        "day": 17,
+        "shift": "E"
+      },
+      {
+        "day": 20,
+        "shift": "N"
+      },
+      {
+        "day": 46,
+        "shift": "N"
+      },
+      {
+        "day": 63,
+        "shift": "N"
+      },
+      {
+        "day": 73,
+        "shift": "E"
+      },
+      {
+        "day": 80,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 11,
+        "shift": "E"
+      },
+      {
+        "day": 14,
+        "shift": "E"
+      },
+      {
+        "day": 21,
+        "shift": "D"
+      },
+      {
+        "day": 25,
+        "shift": "D"
+      },
+      {
+        "day": 51,
+        "shift": "D"
+      },
+      {
+        "day": 52,
+        "shift": "E"
+      },
+      {
+        "day": 73,
+        "shift": "D"
+      },
+      {
+        "day": 78,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 1,
+        "shift": "D"
+      },
+      {
+        "day": 16,
+        "shift": "D"
+      },
+      {
+        "day": 21,
+        "shift": "E"
+      },
+      {
+        "day": 29,
+        "shift": "E"
+      },
+      {
+        "day": 49,
+        "shift": "N"
+      },
+      {
+        "day": 52,
+        "shift": "D"
+      },
+      {
+        "day": 68,
+        "shift": "E"
+      },
+      {
+        "day": 74,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 7,
+        "shift": "N"
+      },
+      {
+        "day": 13,
+        "shift": "D"
+      },
+      {
+        "day": 20,
+        "shift": "N"
+      },
+      {
+        "day": 21,
+        "shift": "N"
+      },
+      {
+        "day": 23,
+        "shift": "N"
+      },
+      {
+        "day": 24,
+        "shift": "N"
+      },
+      {
+        "day": 45,
+        "shift": "E"
+      },
+      {
+        "day": 48,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 13,
+        "shift": "N"
+      },
+      {
+        "day": 17,
+        "shift": "N"
+      },
+      {
+        "day": 19,
+        "shift": "D"
+      },
+      {
+        "day": 39,
+        "shift": "E"
+      },
+      {
+        "day": 53,
+        "shift": "N"
+      },
+      {
+        "day": 65,
+        "shift": "E"
+      },
+      {
+        "day": 78,
+        "shift": "D"
+      },
+      {
+        "day": 79,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 6,
+        "shift": "N"
+      },
+      {
+        "day": 8,
+        "shift": "E"
+      },
+      {
+        "day": 17,
+        "shift": "E"
+      },
+      {
+        "day": 22,
+        "shift": "N"
+      },
+      {
+        "day": 59,
+        "shift": "N"
+      },
+      {
+        "day": 62,
+        "shift": "D"
+      },
+      {
+        "day": 68,
+        "shift": "E"
+      },
+      {
+        "day": 70,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 28,
+        "shift": "E"
+      },
+      {
+        "day": 30,
+        "shift": "D"
+      },
+      {
+        "day": 31,
+        "shift": "N"
+      },
+      {
+        "day": 61,
+        "shift": "D"
+      },
+      {
+        "day": 66,
+        "shift": "D"
+      },
+      {
+        "day": 68,
+        "shift": "N"
+      },
+      {
+        "day": 75,
+        "shift": "D"
+      },
+      {
+        "day": 80,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 6,
+        "shift": "D"
+      },
+      {
+        "day": 15,
+        "shift": "D"
+      },
+      {
+        "day": 21,
+        "shift": "N"
+      },
+      {
+        "day": 23,
+        "shift": "N"
+      },
+      {
+        "day": 28,
+        "shift": "N"
+      },
+      {
+        "day": 29,
+        "shift": "E"
+      },
+      {
+        "day": 54,
+        "shift": "N"
+      },
+      {
+        "day": 75,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 1,
+        "shift": "E"
+      },
+      {
+        "day": 9,
+        "shift": "D"
+      },
+      {
+        "day": 12,
+        "shift": "D"
+      },
+      {
+        "day": 16,
+        "shift": "N"
+      },
+      {
+        "day": 20,
+        "shift": "N"
+      },
+      {
+        "day": 27,
+        "shift": "E"
+      },
+      {
+        "day": 34,
+        "shift": "D"
+      },
+      {
+        "day": 37,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 4,
+        "shift": "N"
+      },
+      {
+        "day": 6,
+        "shift": "E"
+      },
+      {
+        "day": 22,
+        "shift": "N"
+      },
+      {
+        "day": 23,
+        "shift": "N"
+      },
+      {
+        "day": 35,
+        "shift": "N"
+      },
+      {
+        "day": 46,
+        "shift": "N"
+      },
+      {
+        "day": 62,
+        "shift": "N"
+      },
+      {
+        "day": 69,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 3,
+        "shift": "N"
+      },
+      {
+        "day": 5,
+        "shift": "E"
+      },
+      {
+        "day": 18,
+        "shift": "N"
+      },
+      {
+        "day": 20,
+        "shift": "N"
+      },
+      {
+        "day": 30,
+        "shift": "D"
+      },
+      {
+        "day": 33,
+        "shift": "N"
+      },
+      {
+        "day": 46,
+        "shift": "D"
+      },
+      {
+        "day": 58,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 2,
+        "shift": "E"
+      },
+      {
+        "day": 4,
+        "shift": "N"
+      },
+      {
+        "day": 16,
+        "shift": "E"
+      },
+      {
+        "day": 20,
+        "shift": "D"
+      },
+      {
+        "day": 34,
+        "shift": "D"
+      },
+      {
+        "day": 39,
+        "shift": "N"
+      },
+      {
+        "day": 50,
+        "shift": "D"
+      },
+      {
+        "day": 59,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 10,
+        "shift": "D"
+      },
+      {
+        "day": 25,
+        "shift": "E"
+      },
+      {
+        "day": 26,
+        "shift": "N"
+      },
+      {
+        "day": 27,
+        "shift": "E"
+      },
+      {
+        "day": 54,
+        "shift": "N"
+      },
+      {
+        "day": 56,
+        "shift": "N"
+      },
+      {
+        "day": 63,
+        "shift": "E"
+      },
+      {
+        "day": 70,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 1,
+        "shift": "D"
+      },
+      {
+        "day": 6,
+        "shift": "E"
+      },
+      {
+        "day": 10,
+        "shift": "N"
+      },
+      {
+        "day": 15,
+        "shift": "E"
+      },
+      {
+        "day": 32,
+        "shift": "D"
+      },
+      {
+        "day": 45,
+        "shift": "N"
+      },
+      {
+        "day": 51,
+        "shift": "N"
+      },
+      {
+        "day": 72,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 15,
+        "shift": "N"
+      },
+      {
+        "day": 23,
+        "shift": "D"
+      },
+      {
+        "day": 28,
+        "shift": "N"
+      },
+      {
+        "day": 29,
+        "shift": "E"
+      },
+      {
+        "day": 31,
+        "shift": "E"
+      },
+      {
+        "day": 42,
+        "shift": "E"
+      },
+      {
+        "day": 46,
+        "shift": "E"
+      },
+      {
+        "day": 73,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 3,
+        "shift": "E"
+      },
+      {
+        "day": 5,
+        "shift": "E"
+      },
+      {
+        "day": 13,
+        "shift": "D"
+      },
+      {
+        "day": 16,
+        "shift": "E"
+      },
+      {
+        "day": 34,
+        "shift": "N"
+      },
+      {
+        "day": 38,
+        "shift": "N"
+      },
+      {
+        "day": 50,
+        "shift": "D"
+      },
+      {
+        "day": 53,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 1,
+        "shift": "E"
+      },
+      {
+        "day": 3,
+        "shift": "D"
+      },
+      {
+        "day": 6,
+        "shift": "N"
+      },
+      {
+        "day": 10,
+        "shift": "D"
+      },
+      {
+        "day": 38,
+        "shift": "D"
+      },
+      {
+        "day": 57,
+        "shift": "D"
+      },
+      {
+        "day": 76,
+        "shift": "N"
+      },
+      {
+        "day": 80,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 13,
+        "shift": "E"
+      },
+      {
+        "day": 19,
+        "shift": "E"
+      },
+      {
+        "day": 29,
+        "shift": "N"
+      },
+      {
+        "day": 37,
+        "shift": "N"
+      },
+      {
+        "day": 43,
+        "shift": "N"
+      },
+      {
+        "day": 61,
+        "shift": "N"
+      },
+      {
+        "day": 62,
+        "shift": "D"
+      },
+      {
+        "day": 72,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 1,
+        "shift": "N"
+      },
+      {
+        "day": 31,
+        "shift": "N"
+      },
+      {
+        "day": 37,
+        "shift": "E"
+      },
+      {
+        "day": 39,
+        "shift": "D"
+      },
+      {
+        "day": 43,
+        "shift": "E"
+      },
+      {
+        "day": 45,
+        "shift": "N"
+      },
+      {
+        "day": 65,
+        "shift": "E"
+      },
+      {
+        "day": 76,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 1,
+        "shift": "E"
+      },
+      {
+        "day": 22,
+        "shift": "D"
+      },
+      {
+        "day": 26,
+        "shift": "D"
+      },
+      {
+        "day": 27,
+        "shift": "E"
+      },
+      {
+        "day": 37,
+        "shift": "N"
+      },
+      {
+        "day": 42,
+        "shift": "D"
+      },
+      {
+        "day": 54,
+        "shift": "E"
+      },
+      {
+        "day": 73,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 6,
+        "shift": "D"
+      },
+      {
+        "day": 8,
+        "shift": "N"
+      },
+      {
+        "day": 16,
+        "shift": "E"
+      },
+      {
+        "day": 30,
+        "shift": "E"
+      },
+      {
+        "day": 36,
+        "shift": "E"
+      },
+      {
+        "day": 42,
+        "shift": "N"
+      },
+      {
+        "day": 50,
+        "shift": "N"
+      },
+      {
+        "day": 65,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 17,
+        "shift": "E"
+      },
+      {
+        "day": 26,
+        "shift": "D"
+      },
+      {
+        "day": 33,
+        "shift": "N"
+      },
+      {
+        "day": 53,
+        "shift": "D"
+      },
+      {
+        "day": 55,
+        "shift": "N"
+      },
+      {
+        "day": 57,
+        "shift": "E"
+      },
+      {
+        "day": 61,
+        "shift": "E"
+      },
+      {
+        "day": 77,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 3,
+        "shift": "E"
+      },
+      {
+        "day": 14,
+        "shift": "E"
+      },
+      {
+        "day": 30,
+        "shift": "D"
+      },
+      {
+        "day": 35,
+        "shift": "E"
+      },
+      {
+        "day": 38,
+        "shift": "D"
+      },
+      {
+        "day": 41,
+        "shift": "N"
+      },
+      {
+        "day": 66,
+        "shift": "E"
+      },
+      {
+        "day": 80,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 4,
+        "shift": "D"
+      },
+      {
+        "day": 28,
+        "shift": "E"
+      },
+      {
+        "day": 35,
+        "shift": "E"
+      },
+      {
+        "day": 50,
+        "shift": "E"
+      },
+      {
+        "day": 54,
+        "shift": "N"
+      },
+      {
+        "day": 60,
+        "shift": "N"
+      },
+      {
+        "day": 67,
+        "shift": "E"
+      },
+      {
+        "day": 79,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 4,
+        "shift": "D"
+      },
+      {
+        "day": 19,
+        "shift": "N"
+      },
+      {
+        "day": 21,
+        "shift": "N"
+      },
+      {
+        "day": 25,
+        "shift": "D"
+      },
+      {
+        "day": 32,
+        "shift": "D"
+      },
+      {
+        "day": 35,
+        "shift": "N"
+      },
+      {
+        "day": 66,
+        "shift": "N"
+      },
+      {
+        "day": 68,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 19,
+        "shift": "E"
+      },
+      {
+        "day": 24,
+        "shift": "D"
+      },
+      {
+        "day": 25,
+        "shift": "E"
+      },
+      {
+        "day": 28,
+        "shift": "D"
+      },
+      {
+        "day": 45,
+        "shift": "D"
+      },
+      {
+        "day": 59,
+        "shift": "E"
+      },
+      {
+        "day": 63,
+        "shift": "D"
+      },
+      {
+        "day": 73,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 17,
+        "shift": "D"
+      },
+      {
+        "day": 20,
+        "shift": "D"
+      },
+      {
+        "day": 39,
+        "shift": "D"
+      },
+      {
+        "day": 41,
+        "shift": "E"
+      },
+      {
+        "day": 51,
+        "shift": "E"
+      },
+      {
+        "day": 64,
+        "shift": "D"
+      },
+      {
+        "day": 69,
+        "shift": "D"
+      },
+      {
+        "day": 79,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 16,
+        "shift": "D"
+      },
+      {
+        "day": 19,
+        "shift": "E"
+      },
+      {
+        "day": 35,
+        "shift": "N"
+      },
+      {
+        "day": 42,
+        "shift": "E"
+      },
+      {
+        "day": 62,
+        "shift": "D"
+      },
+      {
+        "day": 68,
+        "shift": "D"
+      },
+      {
+        "day": 74,
+        "shift": "N"
+      },
+      {
+        "day": 75,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 6,
+        "shift": "E"
+      },
+      {
+        "day": 14,
+        "shift": "D"
+      },
+      {
+        "day": 23,
+        "shift": "N"
+      },
+      {
+        "day": 29,
+        "shift": "D"
+      },
+      {
+        "day": 61,
+        "shift": "E"
+      },
+      {
+        "day": 66,
+        "shift": "E"
+      },
+      {
+        "day": 73,
+        "shift": "N"
+      },
+      {
+        "day": 74,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 8,
+        "shift": "D"
+      },
+      {
+        "day": 11,
+        "shift": "E"
+      },
+      {
+        "day": 21,
+        "shift": "N"
+      },
+      {
+        "day": 22,
+        "shift": "N"
+      },
+      {
+        "day": 25,
+        "shift": "N"
+      },
+      {
+        "day": 31,
+        "shift": "E"
+      },
+      {
+        "day": 44,
+        "shift": "D"
+      },
+      {
+        "day": 71,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 1,
+        "shift": "D"
+      },
+      {
+        "day": 17,
+        "shift": "N"
+      },
+      {
+        "day": 21,
+        "shift": "D"
+      },
+      {
+        "day": 27,
+        "shift": "N"
+      },
+      {
+        "day": 58,
+        "shift": "D"
+      },
+      {
+        "day": 64,
+        "shift": "N"
+      },
+      {
+        "day": 66,
+        "shift": "E"
+      },
+      {
+        "day": 73,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 24,
+        "shift": "E"
+      },
+      {
+        "day": 32,
+        "shift": "N"
+      },
+      {
+        "day": 40,
+        "shift": "E"
+      },
+      {
+        "day": 43,
+        "shift": "N"
+      },
+      {
+        "day": 59,
+        "shift": "E"
+      },
+      {
+        "day": 64,
+        "shift": "E"
+      },
+      {
+        "day": 71,
+        "shift": "E"
+      },
+      {
+        "day": 79,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 2,
+        "shift": "E"
+      },
+      {
+        "day": 9,
+        "shift": "D"
+      },
+      {
+        "day": 10,
+        "shift": "D"
+      },
+      {
+        "day": 36,
+        "shift": "N"
+      },
+      {
+        "day": 47,
+        "shift": "E"
+      },
+      {
+        "day": 53,
+        "shift": "N"
+      },
+      {
+        "day": 55,
+        "shift": "E"
+      },
+      {
+        "day": 58,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 4,
+        "shift": "N"
+      },
+      {
+        "day": 27,
+        "shift": "N"
+      },
+      {
+        "day": 32,
+        "shift": "D"
+      },
+      {
+        "day": 38,
+        "shift": "N"
+      },
+      {
+        "day": 44,
+        "shift": "N"
+      },
+      {
+        "day": 49,
+        "shift": "N"
+      },
+      {
+        "day": 53,
+        "shift": "D"
+      },
+      {
+        "day": 71,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 4,
+        "shift": "E"
+      },
+      {
+        "day": 6,
+        "shift": "D"
+      },
+      {
+        "day": 31,
+        "shift": "E"
+      },
+      {
+        "day": 37,
+        "shift": "N"
+      },
+      {
+        "day": 54,
+        "shift": "E"
+      },
+      {
+        "day": 59,
+        "shift": "D"
+      },
+      {
+        "day": 65,
+        "shift": "E"
+      },
+      {
+        "day": 68,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 15,
+        "shift": "E"
+      },
+      {
+        "day": 27,
+        "shift": "E"
+      },
+      {
+        "day": 28,
+        "shift": "N"
+      },
+      {
+        "day": 30,
+        "shift": "N"
+      },
+      {
+        "day": 32,
+        "shift": "N"
+      },
+      {
+        "day": 42,
+        "shift": "D"
+      },
+      {
+        "day": 72,
+        "shift": "E"
+      },
+      {
+        "day": 73,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 6,
+        "shift": "N"
+      },
+      {
+        "day": 10,
+        "shift": "E"
+      },
+      {
+        "day": 13,
+        "shift": "E"
+      },
+      {
+        "day": 32,
+        "shift": "N"
+      },
+      {
+        "day": 65,
+        "shift": "D"
+      },
+      {
+        "day": 69,
+        "shift": "E"
+      },
+      {
+        "day": 72,
+        "shift": "E"
+      },
+      {
+        "day": 79,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 13,
+        "shift": "E"
+      },
+      {
+        "day": 14,
+        "shift": "D"
+      },
+      {
+        "day": 25,
+        "shift": "N"
+      },
+      {
+        "day": 28,
+        "shift": "N"
+      },
+      {
+        "day": 55,
+        "shift": "E"
+      },
+      {
+        "day": 67,
+        "shift": "D"
+      },
+      {
+        "day": 68,
+        "shift": "N"
+      },
+      {
+        "day": 72,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 8,
+        "shift": "N"
+      },
+      {
+        "day": 15,
+        "shift": "N"
+      },
+      {
+        "day": 18,
+        "shift": "E"
+      },
+      {
+        "day": 44,
+        "shift": "D"
+      },
+      {
+        "day": 50,
+        "shift": "D"
+      },
+      {
+        "day": 57,
+        "shift": "N"
+      },
+      {
+        "day": 65,
+        "shift": "N"
+      },
+      {
+        "day": 73,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 10,
+        "shift": "N"
+      },
+      {
+        "day": 25,
+        "shift": "E"
+      },
+      {
+        "day": 27,
+        "shift": "E"
+      },
+      {
+        "day": 44,
+        "shift": "E"
+      },
+      {
+        "day": 45,
+        "shift": "D"
+      },
+      {
+        "day": 58,
+        "shift": "D"
+      },
+      {
+        "day": 62,
+        "shift": "D"
+      },
+      {
+        "day": 71,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 9,
+        "shift": "D"
+      },
+      {
+        "day": 12,
+        "shift": "E"
+      },
+      {
+        "day": 26,
+        "shift": "E"
+      },
+      {
+        "day": 33,
+        "shift": "D"
+      },
+      {
+        "day": 36,
+        "shift": "E"
+      },
+      {
+        "day": 51,
+        "shift": "N"
+      },
+      {
+        "day": 64,
+        "shift": "D"
+      },
+      {
+        "day": 71,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 18,
+        "shift": "D"
+      },
+      {
+        "day": 19,
+        "shift": "D"
+      },
+      {
+        "day": 20,
+        "shift": "N"
+      },
+      {
+        "day": 31,
+        "shift": "D"
+      },
+      {
+        "day": 42,
+        "shift": "E"
+      },
+      {
+        "day": 58,
+        "shift": "D"
+      },
+      {
+        "day": 67,
+        "shift": "D"
+      },
+      {
+        "day": 74,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 1,
+        "shift": "E"
+      },
+      {
+        "day": 17,
+        "shift": "D"
+      },
+      {
+        "day": 31,
+        "shift": "N"
+      },
+      {
+        "day": 37,
+        "shift": "D"
+      },
+      {
+        "day": 46,
+        "shift": "E"
+      },
+      {
+        "day": 48,
+        "shift": "E"
+      },
+      {
+        "day": 60,
+        "shift": "D"
+      },
+      {
+        "day": 68,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 17,
+        "shift": "N"
+      },
+      {
+        "day": 23,
+        "shift": "N"
+      },
+      {
+        "day": 36,
+        "shift": "N"
+      },
+      {
+        "day": 37,
+        "shift": "N"
+      },
+      {
+        "day": 44,
+        "shift": "D"
+      },
+      {
+        "day": 66,
+        "shift": "N"
+      },
+      {
+        "day": 68,
+        "shift": "E"
+      },
+      {
+        "day": 79,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 22,
+        "shift": "E"
+      },
+      {
+        "day": 24,
+        "shift": "N"
+      },
+      {
+        "day": 35,
+        "shift": "E"
+      },
+      {
+        "day": 42,
+        "shift": "N"
+      },
+      {
+        "day": 50,
+        "shift": "E"
+      },
+      {
+        "day": 51,
+        "shift": "D"
+      },
+      {
+        "day": 72,
+        "shift": "N"
+      },
+      {
+        "day": 73,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 14,
+        "shift": "N"
+      },
+      {
+        "day": 21,
+        "shift": "N"
+      },
+      {
+        "day": 26,
+        "shift": "N"
+      },
+      {
+        "day": 35,
+        "shift": "E"
+      },
+      {
+        "day": 40,
+        "shift": "E"
+      },
+      {
+        "day": 62,
+        "shift": "N"
+      },
+      {
+        "day": 66,
+        "shift": "N"
+      },
+      {
+        "day": 80,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 2,
+        "shift": "N"
+      },
+      {
+        "day": 13,
+        "shift": "N"
+      },
+      {
+        "day": 31,
+        "shift": "N"
+      },
+      {
+        "day": 36,
+        "shift": "N"
+      },
+      {
+        "day": 42,
+        "shift": "N"
+      },
+      {
+        "day": 52,
+        "shift": "E"
+      },
+      {
+        "day": 55,
+        "shift": "E"
+      },
+      {
+        "day": 70,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 5,
+        "shift": "E"
+      },
+      {
+        "day": 25,
+        "shift": "N"
+      },
+      {
+        "day": 27,
+        "shift": "N"
+      },
+      {
+        "day": 34,
+        "shift": "D"
+      },
+      {
+        "day": 36,
+        "shift": "D"
+      },
+      {
+        "day": 49,
+        "shift": "N"
+      },
+      {
+        "day": 51,
+        "shift": "N"
+      },
+      {
+        "day": 75,
+        "shift": "E"
+      }
+    ],
+    [
+      {
+        "day": 3,
+        "shift": "D"
+      },
+      {
+        "day": 13,
+        "shift": "D"
+      },
+      {
+        "day": 19,
+        "shift": "N"
+      },
+      {
+        "day": 23,
+        "shift": "E"
+      },
+      {
+        "day": 41,
+        "shift": "D"
+      },
+      {
+        "day": 44,
+        "shift": "D"
+      },
+      {
+        "day": 69,
+        "shift": "E"
+      },
+      {
+        "day": 70,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 10,
+        "shift": "D"
+      },
+      {
+        "day": 22,
+        "shift": "E"
+      },
+      {
+        "day": 35,
+        "shift": "D"
+      },
+      {
+        "day": 39,
+        "shift": "N"
+      },
+      {
+        "day": 57,
+        "shift": "N"
+      },
+      {
+        "day": 61,
+        "shift": "N"
+      },
+      {
+        "day": 67,
+        "shift": "E"
+      },
+      {
+        "day": 71,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 14,
+        "shift": "N"
+      },
+      {
+        "day": 16,
+        "shift": "N"
+      },
+      {
+        "day": 25,
+        "shift": "N"
+      },
+      {
+        "day": 28,
+        "shift": "D"
+      },
+      {
+        "day": 33,
+        "shift": "N"
+      },
+      {
+        "day": 36,
+        "shift": "N"
+      },
+      {
+        "day": 42,
+        "shift": "E"
+      },
+      {
+        "day": 71,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 19,
+        "shift": "E"
+      },
+      {
+        "day": 20,
+        "shift": "N"
+      },
+      {
+        "day": 37,
+        "shift": "E"
+      },
+      {
+        "day": 41,
+        "shift": "E"
+      },
+      {
+        "day": 51,
+        "shift": "D"
+      },
+      {
+        "day": 52,
+        "shift": "E"
+      },
+      {
+        "day": 55,
+        "shift": "D"
+      },
+      {
+        "day": 79,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 7,
+        "shift": "E"
+      },
+      {
+        "day": 10,
+        "shift": "E"
+      },
+      {
+        "day": 19,
+        "shift": "D"
+      },
+      {
+        "day": 22,
+        "shift": "D"
+      },
+      {
+        "day": 25,
+        "shift": "D"
+      },
+      {
+        "day": 53,
+        "shift": "D"
+      },
+      {
+        "day": 56,
+        "shift": "N"
+      },
+      {
+        "day": 60,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 3,
+        "shift": "E"
+      },
+      {
+        "day": 10,
+        "shift": "N"
+      },
+      {
+        "day": 27,
+        "shift": "D"
+      },
+      {
+        "day": 42,
+        "shift": "E"
+      },
+      {
+        "day": 48,
+        "shift": "E"
+      },
+      {
+        "day": 62,
+        "shift": "N"
+      },
+      {
+        "day": 63,
+        "shift": "E"
+      },
+      {
+        "day": 65,
+        "shift": "N"
+      }
+    ],
+    [
+      {
+        "day": 4,
+        "shift": "N"
+      },
+      {
+        "day": 5,
+        "shift": "D"
+      },
+      {
+        "day": 23,
+        "shift": "E"
+      },
+      {
+        "day": 34,
+        "shift": "D"
+      },
+      {
+        "day": 39,
+        "shift": "D"
+      },
+      {
+        "day": 46,
+        "shift": "E"
+      },
+      {
+        "day": 69,
+        "shift": "D"
+      },
+      {
+        "day": 71,
+        "shift": "D"
+      }
+    ],
+    [
+      {
+        "day": 3,
+        "shift": "N"
+      },
+      {
+        "day": 43,
+        "shift": "E"
+      },
+      {
+        "day": 48,
+        "shift": "N"
+      },
+      {
+        "day": 49,
+        "shift": "N"
+      },
+      {
+        "day": 51,
+        "shift": "E"
+      },
+      {
+        "day": 52,
+        "shift": "E"
+      },
+      {
+        "day": 65,
+        "shift": "E"
+      },
+      {
+        "day": 76,
+        "shift": "N"
+      }
+    ]
+  ],
+  "index_base": 1,
+  "instance_id": "sequence_nurse_n_shift_off_demand_range_v1_so10-10_d15-15_N120_H80_seed20260916",
+  "nurses": 120,
+  "schema": "sequence-nurse-n-shift-off-instance-v1",
+  "sequence_constraints": [
+    {
+      "lower": 20,
+      "shifts": [
+        "D",
+        "E",
+        "N"
+      ],
+      "upper": 28,
+      "window": 28
+    },
+    {
+      "lower": 4,
+      "shifts": [
+        "O"
+      ],
+      "upper": 14,
+      "window": 14
+    },
+    {
+      "lower": 1,
+      "shifts": [
+        "N"
+      ],
+      "upper": 4,
+      "window": 14
+    },
+    {
+      "lower": 4,
+      "shifts": [
+        "E"
+      ],
+      "upper": 8,
+      "window": 14
+    },
+    {
+      "lower": 0,
+      "shifts": [
+        "N"
+      ],
+      "upper": 1,
+      "window": 2
+    },
+    {
+      "lower": 2,
+      "shifts": [
+        "E",
+        "N"
+      ],
+      "upper": 4,
+      "window": 7
+    },
+    {
+      "lower": 0,
+      "shifts": [
+        "D",
+        "E",
+        "N"
+      ],
+      "upper": 6,
+      "window": 7
+    }
+  ],
+  "shift_off_enabled": true,
+  "shift_off_semantics": "forbid_one_working_shift_per_selected_nurse_day",
+  "shifts": [
+    "D",
+    "E",
+    "N",
+    "O"
+  ],
+  "window_semantics": "all_full_windows_no_wrap"
+}

@@ -1,0 +1,24 @@
+% Include after importing sat. Keep enumeration nondeterministic.
+% On Picat 3.9#12, nvars/ncls options return without labeling the variables.
+% Never use that counting-only operation as a successful schedule solve.
+
+picat_sat_solve(Vars) ?=>
+    solve(Vars),
+    if not ground(Vars) then throw($sat_returned_unassigned_variables) end.
+
+emit_picat_sat_statistics =>
+    println("\"nvars\" : null"),
+    println("\"nclauses\" : null"),
+    println("\"picat_module\" : sat"),
+    println("\"picat_backtracks\" : null"),
+    println("\"cnf_counts_scope\" : not_collected").
+
+emit_picat_sat_model_size(NumVariables, NumConstraints) =>
+    % These count the original high-level model, not CNF or CP propagators.
+    printf("\"model_variables\" : %d%n", NumVariables),
+    printf("\"model_constraints\" : %d%n", NumConstraints),
+    flush(stdout).
+
+report_picat_sat_error(Error) =>
+    printf(stderr, "ERROR: %w%n", Error),
+    abort.

@@ -1,0 +1,59 @@
+% Include after importing cp. There are no auxiliary Work/EN/O variables.
+
+post_shift_upper_windows(Schedule, Horizon, Shifts, Window, Upper) =>
+    foreach (Start in 1..Horizon-Window+1)
+        sum([Schedule[D,S] : D in Start..Start+Window-1, S in Shifts]) #=< Upper
+    end.
+
+post_shift_lower_windows(Schedule, Horizon, Shifts, Window, Lower) =>
+    foreach (Start in 1..Horizon-Window+1)
+        sum([Schedule[D,S] : D in Start..Start+Window-1, S in Shifts]) #>= Lower
+    end.
+
+sequence_nurse_model_size(Horizon, NumShifts, NumVariables, NumConstraints) =>
+    NumVariables = NumShifts*Horizon,
+    NumConstraints = Horizon + 3*max(0,Horizon-6) + 5*max(0,Horizon-13)
+        + max(0,Horizon-27) + max(0,Horizon-1).
+
+build_sequence_nurse_picat(Horizon, NumShifts, Schedule, NumConstraints) =>
+    if Horizon =< 0 then throw($invalid_horizon(Horizon)) end,
+    if NumShifts != 3, NumShifts != 4 then throw($invalid_num_shifts(NumShifts)) end,
+    Schedule = new_array(Horizon, NumShifts),
+    Schedule :: 0..1,
+    foreach (D in 1..Horizon)
+        if NumShifts == 4 then
+            sum([Schedule[D,S] : S in 1..4]) #= 1
+        else
+            sum([Schedule[D,S] : S in 1..3]) #=< 1
+        end
+    end,
+
+    % Every rule applies to every full window, including the last one.
+    if NumShifts == 4 then
+        % Exactly-one: work <= 6/7 is O >= 1/7, as in the SAT base.
+        post_shift_lower_windows(Schedule, Horizon, [4], 7, 1)
+    else
+        post_shift_upper_windows(Schedule, Horizon, [1,2,3], 7, 6)
+    end,
+    post_shift_upper_windows(Schedule, Horizon, [3], 2, 1),
+    if NumShifts == 4 then
+        post_shift_lower_windows(Schedule, Horizon, [4], 14, 4)
+    else
+        % Off is implicit: O >= 4/14 is work <= 10/14.
+        post_shift_upper_windows(Schedule, Horizon, [1,2,3], 14, 10)
+    end,
+    % E is column 2, not the sum of all three working shifts in legacy.
+    post_shift_lower_windows(Schedule, Horizon, [2], 14, 4),
+    post_shift_upper_windows(Schedule, Horizon, [2], 14, 8),
+    post_shift_lower_windows(Schedule, Horizon, [3], 14, 1),
+    post_shift_upper_windows(Schedule, Horizon, [3], 14, 4),
+    post_shift_lower_windows(Schedule, Horizon, [2,3], 7, 2),
+    post_shift_upper_windows(Schedule, Horizon, [2,3], 7, 4),
+    if NumShifts == 4 then
+        % Exactly-one: work >= 20/28 is O <= 8/28.
+        post_shift_upper_windows(Schedule, Horizon, [4], 28, 8)
+    else
+        post_shift_lower_windows(Schedule, Horizon, [1,2,3], 28, 20)
+    end,
+
+    sequence_nurse_model_size(Horizon, NumShifts, _, NumConstraints).

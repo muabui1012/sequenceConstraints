@@ -1,0 +1,102 @@
+% Shared SAT runtime for Sequence-1 and all existing Sequence-N input contracts.
+include "../picat_sat_runtime.pi".
+
+run_sequence_picat_sat(["stdin_base"], NumShifts) =>
+    Data = read_term(stdin),
+    if not list(Data); length(Data) != 2 then throw($invalid_instance_transport) end,
+    [Nurses,Horizon] = Data,
+    validate_sequence_nurse_n_picat_base_dimensions(Nurses, Horizon, NumShifts),
+    run_sequence_picat_sat_model($base(Nurses,Horizon), NumShifts).
+run_sequence_picat_sat(["stdin_instance"], NumShifts) =>
+    Data = read_term(stdin),
+    if not list(Data); length(Data) != 4 then throw($invalid_instance_transport) end,
+    [Nurses,Horizon,HardOff,Demand] = Data,
+    validate_sequence_nurse_n_picat_data(Nurses, Horizon, NumShifts, HardOff, Demand),
+    run_sequence_picat_sat_model($day_off(Nurses,Horizon,HardOff,Demand), NumShifts).
+run_sequence_picat_sat(["stdin_shift_off_instance"], NumShifts) =>
+    Data = read_term(stdin),
+    if not list(Data); length(Data) != 6 then throw($invalid_instance_transport) end,
+    [Nurses,Horizon,HardShiftOff,Demand,ShiftOffEnabled,DemandEnabled] = Data,
+    validate_sequence_nurse_n_picat_shift_off_data(Nurses, Horizon, NumShifts,
+        HardShiftOff, Demand, ShiftOffEnabled, DemandEnabled),
+    run_sequence_picat_sat_model($shift_off(Nurses,Horizon,HardShiftOff,Demand,
+        ShiftOffEnabled,DemandEnabled), NumShifts).
+run_sequence_picat_sat([HorizonString], NumShifts) =>
+    Horizon = to_integer(HorizonString),
+    if Horizon =< 0 then throw($invalid_horizon(Horizon)) end,
+    run_sequence_picat_sat_model($single(Horizon), NumShifts).
+run_sequence_picat_sat(Args, _) =>
+    throw($invalid_arguments(Args)).
+
+run_sequence_picat_sat_model(Model, NumShifts) =>
+    statistics(runtime, [StartTime,_]),
+    sequence_picat_sat_size(Model, NumShifts, NumVariables, NumConstraints),
+    emit_picat_sat_model_size(NumVariables, NumConstraints),
+    if build_sequence_picat_sat(Model, NumShifts, Vars, Schedule,
+        BuiltVariables, BuiltConstraints) then
+        if BuiltVariables != NumVariables; BuiltConstraints != NumConstraints then
+            throw($invalid_model_size)
+        end,
+        if picat_sat_solve(Vars) then
+            NumSolutions = 1,
+            Decoded = decode_sequence_picat_sat(Model, Schedule, NumShifts),
+            Status = feasible
+        else
+            NumSolutions = 0, Decoded = null, Status = infeasible
+        end
+    else
+        NumSolutions = 0, Decoded = null, Status = infeasible
+    end,
+    statistics(runtime, [EndTime,_]),
+    printf("\"time_ms\" : %d%n", EndTime-StartTime),
+    println("\"time_kind\" : cpu"),
+    printf("\"solns\" : %d%n", NumSolutions),
+    printf("\"schedule\" : %w%n", Decoded),
+    printf("\"picat_status\" : %w%n", Status),
+    emit_picat_sat_statistics.
+
+sequence_picat_sat_size(single(Horizon), NumShifts, NV, NC) =>
+    sequence_nurse_model_size(Horizon, NumShifts, NV, NC).
+sequence_picat_sat_size(base(Nurses,Horizon), NumShifts, NV, NC) =>
+    sequence_nurse_model_size(Horizon, NumShifts, _, PerNurse),
+    NV = Nurses*Horizon*NumShifts, NC = Nurses*PerNurse.
+sequence_picat_sat_size(day_off(Nurses,Horizon,HardOff,_), NumShifts, NV, NC) =>
+    sequence_nurse_n_picat_model_size(Nurses,Horizon,NumShifts,HardOff,NV,NC).
+sequence_picat_sat_size(shift_off(Nurses,Horizon,HardShiftOff,Demand,SE,DE), NumShifts, NV, NC) =>
+    sequence_nurse_n_picat_shift_off_model_size(Nurses,Horizon,NumShifts,
+        HardShiftOff,Demand,SE,DE,NV,NC).
+
+build_sequence_picat_sat(single(Horizon), NumShifts, Vars, Schedule, NV, NC) =>
+    sequence_nurse_model_size(Horizon, NumShifts, NV, NC),
+    build_sequence_nurse_picat(Horizon, NumShifts, Schedule, NC),
+    Vars = [Schedule[D,S] : D in 1..Horizon, S in 1..NumShifts].
+build_sequence_picat_sat(base(Nurses,Horizon), NumShifts, Vars, Schedule, NV, NC) =>
+    build_sequence_nurse_n_picat_base(Nurses, Horizon, NumShifts, Schedule, NC),
+    NV = Nurses*Horizon*NumShifts,
+    Vars = [Schedule[N,D,S] : N in 1..Nurses, D in 1..Horizon, S in 1..NumShifts].
+build_sequence_picat_sat(day_off(Nurses,Horizon,HardOff,Demand), NumShifts, Vars, Schedule, NV, NC) =>
+    build_sequence_nurse_n_picat(Nurses, Horizon, NumShifts, HardOff, Demand, Schedule, NC),
+    NV = Nurses*Horizon*NumShifts,
+    Vars = [Schedule[N,D,S] : N in 1..Nurses, D in 1..Horizon, S in 1..NumShifts].
+build_sequence_picat_sat(shift_off(Nurses,Horizon,HardShiftOff,Demand,SE,DE), NumShifts, Vars, Schedule, NV, NC) =>
+    build_sequence_nurse_n_picat_shift_off(Nurses, Horizon, NumShifts,
+        HardShiftOff, Demand, SE, DE, Schedule, NC),
+    NV = Nurses*Horizon*NumShifts,
+    Vars = [Schedule[N,D,S] : N in 1..Nurses, D in 1..Horizon, S in 1..NumShifts].
+
+decode_sequence_picat_sat(single(Horizon), Schedule, NumShifts) =
+    decode_picat_sat_row(Schedule, Horizon, NumShifts).
+decode_sequence_picat_sat(Model, Schedule, NumShifts) = Decoded =>
+    Nurses = Model[1], Horizon = Model[2],
+    Decoded = [decode_picat_sat_row(nurse_picat_view(Schedule,N,Horizon,NumShifts),
+        Horizon,NumShifts) : N in 1..Nurses].
+
+decode_picat_sat_row(Schedule, Horizon, NumShifts) = Decoded =>
+    Decoded = new_list(Horizon),
+    foreach (D in 1..Horizon)
+        Shift = 3,
+        foreach (S in 1..NumShifts)
+            if Schedule[D,S] == 1 then Shift := S-1 end
+        end,
+        Decoded[D] = Shift
+    end.
